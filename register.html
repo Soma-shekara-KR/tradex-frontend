@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Register – TradeX</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared.css" />
+<style>
+.reg-layout { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+.reg-left {
+  background: var(--dark); padding: 80px 60px;
+  display: flex; flex-direction: column; justify-content: center;
+  border-right: 1px solid var(--border);
+}
+.reg-right {
+  background: var(--black); padding: 80px 60px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.reg-logo { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 3rem; text-decoration: none; display: inline-block; }
+.reg-logo span { color: var(--accent); }
+
+/* Steps */
+.steps { display: flex; flex-direction: column; gap: 0; margin-bottom: 3rem; }
+.step { display: flex; align-items: flex-start; gap: 16px; padding-bottom: 32px; position: relative; }
+.step:last-child { padding-bottom: 0; }
+.step::after {
+  content: ''; position: absolute; left: 16px; top: 36px;
+  width: 1px; height: calc(100% - 12px);
+  background: var(--border); z-index: 0;
+}
+.step:last-child::after { display: none; }
+.step-num {
+  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; z-index: 1;
+  transition: all 0.3s;
+}
+.step-num.done { background: var(--green); color: #000; }
+.step-num.active { background: var(--accent); color: #fff; }
+.step-num.pending { background: var(--dark3); color: var(--muted); border: 1px solid var(--border2); }
+.step-text h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.step-text p { font-size: 12px; color: var(--muted); }
+
+/* Trust badges */
+.trust-badges { display: flex; flex-direction: column; gap: 12px; }
+.trust-badge { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+.trust-badge span { font-size: 18px; }
+
+/* Form */
+.form-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.4rem; }
+.form-sub { font-size: 14px; color: var(--muted); margin-bottom: 2rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-step { display: none; }
+.form-step.active { display: block; }
+
+.progress-bar {
+  height: 4px; background: var(--border2); border-radius: 2px; margin-bottom: 2rem; overflow: hidden;
+}
+.progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.4s; }
+
+.kyc-upload {
+  border: 2px dashed var(--border2); border-radius: 12px; padding: 2.5rem;
+  text-align: center; cursor: pointer; transition: all 0.2s;
+}
+.kyc-upload:hover { border-color: var(--accent); background: rgba(255,107,53,0.04); }
+.kyc-upload .upload-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+.kyc-upload h4 { font-size: 15px; font-weight: 600; margin-bottom: 0.4rem; }
+.kyc-upload p { font-size: 13px; color: var(--muted); }
+
+.checkbox-row { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--muted); cursor: pointer; }
+.checkbox-row input[type=checkbox] { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; accent-color: var(--accent); }
+.checkbox-row a { color: var(--accent); text-decoration: none; }
+
+.form-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; }
+.already { font-size: 13px; color: var(--muted); }
+.already a { color: var(--accent); text-decoration: none; }
+
+.success-screen { display: none; text-align: center; padding: 2rem 0; }
+.success-screen .success-icon { font-size: 4rem; margin-bottom: 1rem; }
+.success-screen h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.8rem; }
+.success-screen p { color: var(--muted); font-size: 14px; margin-bottom: 1.5rem; }
+
+@media (max-width: 900px) {
+  .reg-layout { grid-template-columns: 1fr; }
+  .reg-left { display: none; }
+  .reg-right { padding: 100px 6% 60px; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Trade<span>X</span></a>
+  <ul class="nav-links">
+    <li><a href="markets.html">Markets</a></li>
+    <li><a href="platforms.html">Platforms</a></li>
+    <li><a href="accounts.html">Accounts</a></li>
+    <li><a href="calculator.html">Calculator</a></li>
+    <li><a href="calendar.html">Calendar</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="login.html" class="btn btn-ghost">Sign in</a>
+    <a href="register.html" class="btn btn-primary">Register</a>
+  </div>
+</nav>
+<div class="page-wrap" style="padding-top:0;">
+<div class="reg-layout">
+
+  <!-- LEFT PANEL -->
+  <div class="reg-left">
+    <a href="index.html" class="reg-logo">Trade<span>X</span></a>
+    <div style="margin-bottom:3rem;">
+      <div style="font-size:13px; color:var(--accent); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1rem;">Get started in minutes</div>
+      <h1 style="font-size:2rem; font-weight:700; line-height:1.2; margin-bottom:1rem;">Start trading with a trusted broker</h1>
+      <p style="color:var(--muted); font-size:14px; line-height:1.7;">Join over 1 million traders worldwide. No hidden fees, no minimum deposit on Standard accounts.</p>
+    </div>
+
+    <div class="steps" id="leftSteps">
+      <div class="step">
+        <div class="step-num active" id="sn1">1</div>
+        <div class="step-text"><h4>Personal details</h4><p>Name, email and password</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num pending" id="sn2">2</div>
+        <div class="step-text"><h4>Account setup</h4><p>Choose your account type and leverage</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num pending" id="sn3">3</div>
+        <div class="step-text"><h4>Identity verification</h4><p>Upload a government-issued ID</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num pending" id="sn4">4</div>
+        <div class="step-text"><h4>Confirm &amp; go live</h4><p>Review and activate your account</p></div>
+      </div>
+    </div>
+
+    <div class="trust-badges">
+      <div class="trust-badge"><span>🛡️</span> Regulated &amp; licensed broker</div>
+      <div class="trust-badge"><span>🔒</span> 256-bit SSL encryption</div>
+      <div class="trust-badge"><span>🏦</span> Segregated client funds</div>
+      <div class="trust-badge"><span>⚡</span> Instant withdrawal guarantee</div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="reg-right">
+    <div style="max-width:480px; width:100%;">
+
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:25%"></div></div>
+      <div style="font-size:12px; color:var(--muted); margin-bottom:1.5rem;" id="stepLabel">Step 1 of 4</div>
+
+      <!-- STEP 1 -->
+      <div class="form-step active" id="step1">
+        <div class="form-title">Create your account</div>
+        <div class="form-sub">Start for free — no deposit required to open an account.</div>
+        <div class="form-row">
+          <div class="form-group"><label>First name</label><input type="text" id="regFirstName" placeholder="John" /></div>
+          <div class="form-group"><label>Last name</label><input type="text" id="regLastName" placeholder="Smith" /></div>
+        </div>
+        <div class="form-group"><label>Email address</label><input type="email" id="regEmail" placeholder="john@example.com" /></div>
+        <div class="form-group"><label>Phone number</label><input type="tel" id="regPhone" placeholder="+91 98765 43210" /></div>
+        <div class="form-group"><label>Country of residence</label>
+          <select id="regCountry">
+            <option>India</option><option>United Arab Emirates</option><option>Saudi Arabia</option>
+            <option>South Africa</option><option>Nigeria</option><option>Kenya</option>
+            <option>Indonesia</option><option>Thailand</option><option>Vietnam</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Password</label><input type="password" id="regPassword" placeholder="Minimum 8 characters" /></div>
+        <div class="form-group"><label>Confirm password</label><input type="password" id="regPasswordConfirm" placeholder="Repeat your password" /></div>
+        <div style="margin-bottom:1.2rem;">
+          <label class="checkbox-row"><input type="checkbox" id="regTerms" /> I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+        </div>
+        <div style="margin-bottom:1.5rem;">
+          <label class="checkbox-row"><input type="checkbox" id="regAge" /> I confirm I am 18+ years of age and have read the <a href="#">Risk Disclosure</a></label>
+        </div>
+        <div id="regStep1Error" style="display:none;background:rgba(255,77,106,.1);border:1px solid rgba(255,77,106,.25);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--red);margin-bottom:1rem;"></div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="validateStep1()">Continue →</button>
+        <div class="already" style="margin-top:1rem; text-align:center;">Already have an account? <a href="login.html">Sign in</a></div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="form-step" id="step2">
+        <div class="form-title">Set up your account</div>
+        <div class="form-sub">Choose the account type that fits your trading style.</div>
+        <div class="form-group"><label>Account type</label>
+          <select>
+            <option>Standard — No commission, spreads from 0.3 pips</option>
+            <option>Pro — Tighter spreads, priority support</option>
+            <option>Raw Spread — From 0.0 pips + commission</option>
+            <option>Demo — Practice with $10,000 virtual funds</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Base currency</label>
+          <select><option>USD – US Dollar</option><option>EUR – Euro</option><option>GBP – British Pound</option><option>INR – Indian Rupee</option></select>
+        </div>
+        <div class="form-group"><label>Maximum leverage</label>
+          <select><option>1:50</option><option>1:100</option><option>1:200</option><option>1:500</option><option>1:1000</option><option>1:2000 (Unlimited)</option></select>
+        </div>
+        <div class="form-group"><label>Trading platform</label>
+          <select><option>MetaTrader 5 (Recommended)</option><option>MetaTrader 4</option><option>TradeX Web Terminal</option></select>
+        </div>
+        <div class="form-group"><label>How did you hear about us?</label>
+          <select><option>Google search</option><option>Social media</option><option>Friend / referral</option><option>YouTube</option><option>Other</option></select>
+        </div>
+        <div style="background:rgba(255,107,53,0.07); border:1px solid rgba(255,107,53,0.2); border-radius:10px; padding:1rem 1.2rem; margin-bottom:1.2rem; font-size:13px; color:var(--muted);">
+          ⚠️ High leverage increases both profit potential and risk of loss. Please trade responsibly.
+        </div>
+        <div class="form-nav">
+          <button class="btn btn-ghost" onclick="prevStep(2)">← Back</button>
+          <button class="btn btn-primary" onclick="nextStep(2)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="form-step" id="step3">
+        <div class="form-title">Verify your identity</div>
+        <div class="form-sub">Required by financial regulations. Your data is encrypted and never shared.</div>
+        <div class="form-group"><label>Document type</label>
+          <select><option>National ID card</option><option>Passport</option><option>Driver's license</option></select>
+        </div>
+        <div class="kyc-upload" onclick="this.style.borderColor='var(--accent)'" style="margin-bottom:1rem;">
+          <div class="upload-icon">📄</div>
+          <h4>Upload front of document</h4>
+          <p>JPG, PNG or PDF — max 5MB</p>
+          <input type="file" style="display:none" />
+        </div>
+        <div class="kyc-upload" onclick="this.style.borderColor='var(--accent)'" style="margin-bottom:1.2rem;">
+          <div class="upload-icon">🤳</div>
+          <h4>Upload selfie with document</h4>
+          <p>Hold your ID next to your face — clear photo</p>
+          <input type="file" style="display:none" />
+        </div>
+        <div class="form-group"><label>Date of birth</label><input type="date" /></div>
+        <div class="form-group"><label>Residential address</label><input type="text" placeholder="123 Main Street, City, State" /></div>
+        <div style="background:rgba(0,200,150,0.07); border:1px solid rgba(0,200,150,0.2); border-radius:10px; padding:1rem 1.2rem; margin-bottom:1.2rem; font-size:13px; color:var(--muted);">
+          ✅ Most accounts are verified within 15 minutes. You'll receive an email confirmation.
+        </div>
+        <div class="form-nav">
+          <button class="btn btn-ghost" onclick="prevStep(3)">← Back</button>
+          <button class="btn btn-primary" onclick="nextStep(3)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="form-step" id="step4">
+        <div class="form-title">Review &amp; confirm</div>
+        <div class="form-sub">Almost there! Check your details before activating your account.</div>
+        <div style="background:var(--dark2); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:1.5rem;">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; font-size:14px; border-bottom:1px solid var(--border); padding-bottom:10px;">
+              <span style="color:var(--muted);">Account type</span><strong>Standard</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:14px; border-bottom:1px solid var(--border); padding-bottom:10px;">
+              <span style="color:var(--muted);">Platform</span><strong>MetaTrader 5</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:14px; border-bottom:1px solid var(--border); padding-bottom:10px;">
+              <span style="color:var(--muted);">Base currency</span><strong>USD</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:14px; border-bottom:1px solid var(--border); padding-bottom:10px;">
+              <span style="color:var(--muted);">Max leverage</span><strong>1:2000</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:14px;">
+              <span style="color:var(--muted);">KYC status</span><span style="color:var(--green);">✅ Documents uploaded</span>
+            </div>
+          </div>
+        </div>
+        <div style="margin-bottom:1rem;">
+          <label class="checkbox-row"><input type="checkbox" /> I confirm all submitted information is accurate and true.</label>
+        </div>
+        <div style="margin-bottom:1.5rem;">
+          <label class="checkbox-row"><input type="checkbox" /> I understand trading CFDs carries significant risk and I may lose my invested capital.</label>
+        </div>
+        <div class="form-nav">
+          <button class="btn btn-ghost" onclick="prevStep(4)">← Back</button>
+          <button class="btn btn-primary" onclick="submitForm()" style="padding:13px 28px;">Activate account 🚀</button>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="success-screen" id="successScreen">
+        <div class="success-icon">🎉</div>
+        <h2>Account created!</h2>
+        <p>Welcome to TradeX. Your account is being verified. You'll receive an email within 15 minutes.</p>
+        <a href="dashboard.html" class="btn btn-primary btn-lg" style="margin:0 auto;">Go to dashboard →</a>
+        <div style="margin-top:1.5rem; font-size:13px; color:var(--muted);">
+          Want to practice first? <a href="dashboard.html" style="color:var(--accent); text-decoration:none;">Open demo account</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+
+<script src="config.js"></script>
+<script>
+let current = 1;
+const total = 4;
+
+function updateUI() {
+  for (let i = 1; i <= total; i++) {
+    document.getElementById('step' + i).classList.toggle('active', i === current);
+    const sn = document.getElementById('sn' + i);
+    if (i < current) { sn.className = 'step-num done'; sn.textContent = '✓'; }
+    else if (i === current) { sn.className = 'step-num active'; sn.textContent = i; }
+    else { sn.className = 'step-num pending'; sn.textContent = i; }
+  }
+  document.getElementById('progressFill').style.width = (current / total * 100) + '%';
+  document.getElementById('stepLabel').textContent = 'Step ' + current + ' of ' + total;
+}
+
+function nextStep(from) {
+  if (current < total) { current++; updateUI(); window.scrollTo(0, 0); }
+}
+function prevStep(from) {
+  if (current > 1) { current--; updateUI(); window.scrollTo(0, 0); }
+}
+
+// Validate Step 1 fields before letting them continue (real email format, password match, terms)
+function validateStep1() {
+  const errBox = document.getElementById('regStep1Error');
+  errBox.style.display = 'none';
+
+  const firstName = document.getElementById('regFirstName').value.trim();
+  const lastName  = document.getElementById('regLastName').value.trim();
+  const email     = document.getElementById('regEmail').value.trim();
+  const password  = document.getElementById('regPassword').value;
+  const confirm   = document.getElementById('regPasswordConfirm').value;
+  const terms     = document.getElementById('regTerms').checked;
+  const age       = document.getElementById('regAge').checked;
+
+  const showErr = (msg) => { errBox.textContent = '⚠️ ' + msg; errBox.style.display = 'block'; };
+
+  if (!firstName || !lastName) return showErr('Please enter your first and last name.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr('Please enter a valid email address.');
+  if (password.length < 8) return showErr('Password must be at least 8 characters.');
+  if (!/[A-Z]/.test(password) || !/[0-9]/.test(password)) return showErr('Password needs at least one uppercase letter and one number.');
+  if (password !== confirm) return showErr('Passwords do not match.');
+  if (!terms || !age) return showErr('Please accept the Terms and confirm you are 18+.');
+
+  nextStep(1);
+}
+
+async function submitForm() {
+  const btn = event.target;
+  const originalText = btn.textContent;
+  btn.textContent = 'Creating account...';
+  btn.disabled = true;
+
+  const payload = {
+    firstName: document.getElementById('regFirstName').value.trim(),
+    lastName:  document.getElementById('regLastName').value.trim(),
+    email:     document.getElementById('regEmail').value.trim(),
+    password:  document.getElementById('regPassword').value,
+    phone:     document.getElementById('regPhone').value.trim() || undefined,
+    country:   document.getElementById('regCountry').value,
+  };
+
+  try {
+    await TradeXAPI.register(payload);
+
+    // Show success screen
+    for (let i = 1; i <= total; i++) {
+      document.getElementById('step' + i).classList.remove('active');
+      const sn = document.getElementById('sn' + i);
+      sn.className = 'step-num done'; sn.textContent = '✓';
+    }
+    document.getElementById('progressFill').style.width = '100%';
+    document.getElementById('stepLabel').textContent = 'Complete!';
+    document.getElementById('successScreen').style.display = 'block';
+
+    // Auto-login right after registration for a smooth flow
+    try {
+      await TradeXAPI.login(payload.email, payload.password);
+    } catch { /* email verification might be required — that's fine, they can log in later */ }
+
+  } catch (err) {
+    btn.textContent = originalText;
+    btn.disabled = false;
+    showToast(err.message || 'Registration failed. Please try again.', 'error');
+  }
+}
+
+if (TradeXAPI.isLoggedIn()) {
+  window.location.href = 'dashboard.html';
+}
+</script>
+
+<footer style="background:var(--dark);border-top:1px solid var(--border);padding:24px 5%;">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+    <a href="index.html" style="font-size:18px;font-weight:700;color:#fff;text-decoration:none;">Trade<span style="color:var(--accent)">X</span></a>
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
+      <a href="markets.html" style="font-size:12px;color:var(--muted);text-decoration:none;">Markets</a>
+      <a href="accounts.html" style="font-size:12px;color:var(--muted);text-decoration:none;">Accounts</a>
+      <a href="platforms.html" style="font-size:12px;color:var(--muted);text-decoration:none;">Platforms</a>
+      <a href="about.html" style="font-size:12px;color:var(--muted);text-decoration:none;">About</a>
+      <a href="#" style="font-size:12px;color:var(--muted);text-decoration:none;">Privacy Policy</a>
+      <a href="#" style="font-size:12px;color:var(--muted);text-decoration:none;">Risk Disclosure</a>
+    </div>
+    <p style="font-size:11px;color:#444;">© 2026 TradeX. Trading CFDs involves significant risk.</p>
+  </div>
+</footer>
+</body>
+</html>

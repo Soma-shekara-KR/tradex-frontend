@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Account Types – TradeX</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.page-hero{padding:80px 5% 60px;background:var(--dark);border-bottom:1px solid var(--border);}
+.page-hero h1{font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-bottom:.8rem;}
+.page-hero p{color:var(--muted);font-size:1.05rem;max-width:560px;}
+.accounts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-bottom:4rem;}
+.acc-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:2.5rem;position:relative;transition:transform .2s;}
+.acc-card:hover{transform:translateY(-4px);}
+.acc-card.featured{border:2px solid var(--accent);}
+.acc-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:4px 16px;border-radius:100px;white-space:nowrap;}
+.acc-type{font-size:13px;color:var(--muted);margin-bottom:8px;}
+.acc-price{font-size:2rem;font-weight:700;margin-bottom:4px;}
+.acc-price sub{font-size:14px;font-weight:400;color:var(--muted);}
+.acc-tagline{font-size:14px;color:var(--muted);margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);}
+.acc-features{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:2rem;}
+.acc-features li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--muted);}
+.acc-features li .check{color:var(--green);font-weight:700;flex-shrink:0;}
+.comparison-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--border);margin-top:3rem;}
+.comparison-table th{background:rgba(255,255,255,.03);padding:16px 20px;text-align:center;font-size:14px;font-weight:600;border-bottom:1px solid var(--border);}
+.comparison-table th:first-child{text-align:left;}
+.comparison-table td{padding:14px 20px;font-size:13px;text-align:center;border-bottom:1px solid var(--border);}
+.comparison-table td:first-child{text-align:left;color:var(--muted);}
+.comparison-table tr:last-child td{border-bottom:none;}
+.comparison-table tr:hover td{background:rgba(255,255,255,.02);}
+.yes{color:var(--green);}
+.no{color:var(--red);}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Trade<span>X</span></a>
+  <ul class="nav-links">
+    <li><a href="markets.html">Markets</a></li>
+    <li><a href="platforms.html">Platforms</a></li>
+    <li><a href="accounts.html" class="active">Accounts</a></li>
+    <li><a href="calculator.html">Calculator</a></li>
+    <li><a href="calendar.html">Calendar</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-actions" id="navActions"><a href="login.html" class="btn btn-ghost">Sign in</a><a href="register.html" class="btn btn-primary">Register</a></div>
+</nav>
+<div class="page-wrap">
+<div class="page-hero">
+  <div class="section-label">Account types</div>
+  <h1>Choose your account</h1>
+  <p>Every account type comes with negative balance protection, instant withdrawals, and 24/7 support.</p>
+</div>
+<section style="background:var(--black);">
+  <div class="accounts-grid">
+    <div class="acc-card">
+      <div class="acc-type">Standard</div>
+      <div class="acc-price">$0 <sub>min. deposit</sub></div>
+      <div class="acc-tagline">Perfect for beginners. No commissions, straightforward pricing.</div>
+      <ul class="acc-features">
+        <li><span class="check">✓</span> Spreads from 0.3 pips</li>
+        <li><span class="check">✓</span> Max leverage 1:2000</li>
+        <li><span class="check">✓</span> No commission per trade</li>
+        <li><span class="check">✓</span> Swap-free option available</li>
+        <li><span class="check">✓</span> MT4, MT5, Web Terminal</li>
+        <li><span class="check">✓</span> Negative balance protection</li>
+        <li><span class="check">✓</span> Standard support</li>
+      </ul>
+      <a href="register.html" class="btn btn-outline" style="width:100%;">Open Standard account</a>
+    </div>
+    <div class="acc-card featured">
+      <div class="acc-badge">MOST POPULAR</div>
+      <div class="acc-type" style="color:var(--accent2);">Pro</div>
+      <div class="acc-price">$200 <sub>min. deposit</sub></div>
+      <div class="acc-tagline">For experienced traders seeking tighter conditions and priority access.</div>
+      <ul class="acc-features">
+        <li><span class="check">✓</span> Spreads from 0.1 pips</li>
+        <li><span class="check">✓</span> Max leverage 1:2000</li>
+        <li><span class="check">✓</span> No commission per trade</li>
+        <li><span class="check">✓</span> Swap-free option available</li>
+        <li><span class="check">✓</span> MT4, MT5, Web Terminal</li>
+        <li><span class="check">✓</span> Negative balance protection</li>
+        <li><span class="check">✓</span> Priority 24/7 support</li>
+      </ul>
+      <a href="register.html" class="btn btn-primary" style="width:100%;">Open Pro account</a>
+    </div>
+    <div class="acc-card">
+      <div class="acc-type">Raw Spread</div>
+      <div class="acc-price">$200 <sub>min. deposit</sub></div>
+      <div class="acc-tagline">Institutional-grade raw spreads for scalpers and algorithmic traders.</div>
+      <ul class="acc-features">
+        <li><span class="check">✓</span> Spreads from 0.0 pips</li>
+        <li><span class="check">✓</span> Commission from $3.50/lot</li>
+        <li><span class="check">✓</span> Max leverage 1:2000</li>
+        <li><span class="check">✓</span> Ideal for EAs & scalping</li>
+        <li><span class="check">✓</span> MT4, MT5, Web Terminal</li>
+        <li><span class="check">✓</span> Negative balance protection</li>
+        <li><span class="check">✓</span> Priority 24/7 support</li>
+      </ul>
+      <a href="register.html" class="btn btn-outline" style="width:100%;">Open Raw account</a>
+    </div>
+    <div class="acc-card">
+      <div class="acc-type">Demo</div>
+      <div class="acc-price">Free <sub>no deposit</sub></div>
+      <div class="acc-tagline">Practice with $10,000 virtual funds. No risk, same real conditions.</div>
+      <ul class="acc-features">
+        <li><span class="check">✓</span> $10,000 virtual balance</li>
+        <li><span class="check">✓</span> Real market conditions</li>
+        <li><span class="check">✓</span> No deposit needed</li>
+        <li><span class="check">✓</span> All platforms included</li>
+        <li><span class="check">✓</span> Reset balance anytime</li>
+        <li><span class="check">✓</span> Unlimited demo duration</li>
+        <li><span class="check">✓</span> Full support access</li>
+      </ul>
+      <a href="register.html" class="btn btn-outline" style="width:100%;">Try demo free</a>
+    </div>
+  </div>
+
+  <div style="margin-top:1rem;">
+    <div class="section-title" style="font-size:1.4rem;">Full comparison</div>
+    <table class="comparison-table">
+      <thead><tr><th>Feature</th><th>Standard</th><th>Pro</th><th>Raw Spread</th><th>Demo</th></tr></thead>
+      <tbody>
+        <tr><td>Minimum deposit</td><td>$0</td><td>$200</td><td>$200</td><td>Free</td></tr>
+        <tr><td>Spreads from</td><td>0.3 pips</td><td>0.1 pips</td><td>0.0 pips</td><td>0.3 pips</td></tr>
+        <tr><td>Commission</td><td>None</td><td>None</td><td>$3.50/lot</td><td>None</td></tr>
+        <tr><td>Max leverage</td><td>1:2000</td><td>1:2000</td><td>1:2000</td><td>1:2000</td></tr>
+        <tr><td>Swap-free</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>Negative balance protection</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>Instant withdrawals</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✗</td></tr>
+        <tr><td>Priority support</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✗</td></tr>
+        <tr><td>MT4 / MT5</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>Web terminal</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="logo" style="font-size:20px;">Trade<span>X</span></a><p>Access global markets with industry-leading conditions.</p></div>
+    <div class="footer-col"><h5>Accounts</h5><ul><li><a href="accounts.html">Standard</a></li><li><a href="accounts.html">Pro</a></li><li><a href="accounts.html">Raw Spread</a></li><li><a href="register.html">Demo</a></li></ul></div>
+    <div class="footer-col"><h5>Trading</h5><ul><li><a href="markets.html">Markets</a></li><li><a href="calculator.html">Calculator</a></li></ul></div>
+    <div class="footer-col"><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="about.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h5>Legal</h5><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Risk Disclosure</a></li><li><a href="#">Terms</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 TradeX.</p><div class="footer-links"><a href="#">Privacy</a><a href="#">Risk Disclosure</a></div></div>
+  <div class="footer-disclaimer">Risk Warning: Trading CFDs involves significant risk of loss.</div>
+</footer>
+</div>
+<script src="config.js"></script>
+<script>
+// Show Dashboard button if logged in
+if (TradeXAPI.isLoggedIn()) {
+  document.getElementById('navActions').innerHTML =
+    '<a href="dashboard.html" class="btn btn-primary">Dashboard</a>';
+}
+
+// Wire all "Open account" / "Try demo free" buttons to real account creation
+async function openAccount(type) {
+  if (!TradeXAPI.isLoggedIn()) {
+    window.location.href = 'register.html';
+    return;
+  }
+  try {
+    await TradeXAPI.createAccount({ type, currency: 'USD', leverage: type === 'demo' ? 2000 : 2000 });
+    showToast(`${type.charAt(0).toUpperCase() + type.slice(1)} account created! Go to dashboard to see it.`, 'success');
+    setTimeout(() => window.location.href = 'dashboard.html', 1500);
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Replace all static "Open account" / "Learn more" buttons
+  document.querySelectorAll('a[href="register.html"].btn').forEach(btn => {
+    const text = btn.textContent.trim().toLowerCase();
+    if (text.includes('standard')) {
+      btn.onclick = (e) => { e.preventDefault(); openAccount('standard'); };
+    } else if (text.includes('pro')) {
+      btn.onclick = (e) => { e.preventDefault(); openAccount('pro'); };
+    } else if (text.includes('raw')) {
+      btn.onclick = (e) => { e.preventDefault(); openAccount('raw_spread'); };
+    } else if (text.includes('demo') || text.includes('try')) {
+      btn.onclick = (e) => { e.preventDefault(); openAccount('demo'); };
+    } else {
+      // generic — go to register if not logged in, dashboard if logged in
+      if (TradeXAPI.isLoggedIn()) {
+        btn.href = 'dashboard.html';
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>

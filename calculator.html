@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Trading Calculator – TradeX</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.page-hero{padding:80px 5% 60px;background:var(--dark);border-bottom:1px solid var(--border);}
+.page-hero h1{font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-bottom:.8rem;}
+.calc-layout{display:grid;grid-template-columns:400px 1fr;gap:32px;align-items:start;}
+.calc-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:2rem;position:sticky;top:90px;}
+.calc-tabs{display:flex;gap:6px;margin-bottom:1.5rem;background:rgba(255,255,255,.04);border-radius:10px;padding:4px;}
+.calc-tab{flex:1;padding:8px;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--muted);transition:all .18s;font-family:inherit;text-align:center;}
+.calc-tab.active{background:var(--accent);color:#fff;}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:1.5rem;}
+.result-box{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:1rem;}
+.result-box label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+.result-val{font-size:1.2rem;font-weight:700;color:#fff;}
+.result-val.positive{color:var(--green);}
+.result-val.negative{color:var(--red);}
+.info-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:2rem;}
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;}
+.info-card h4{font-size:1rem;font-weight:600;margin-bottom:.4rem;}
+.info-card p{font-size:13px;color:var(--muted);line-height:1.7;}
+@media(max-width:900px){.calc-layout{grid-template-columns:1fr;}.calc-card{position:static;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Trade<span>X</span></a>
+  <ul class="nav-links">
+    <li><a href="markets.html">Markets</a></li>
+    <li><a href="platforms.html">Platforms</a></li>
+    <li><a href="accounts.html">Accounts</a></li>
+    <li><a href="calculator.html" class="active">Calculator</a></li>
+    <li><a href="calendar.html">Calendar</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-actions" id="navActions"><a href="login.html" class="btn btn-ghost">Sign in</a><a href="register.html" class="btn btn-primary">Register</a></div>
+</nav>
+<div class="page-wrap">
+<div class="page-hero">
+  <div class="section-label">Trading tools</div>
+  <h1>Trading Calculator</h1>
+  <p>Calculate margin requirements, pip value, and potential profit or loss before you trade.</p>
+</div>
+<section style="background:var(--black);">
+  <div class="calc-layout">
+    <!-- CALCULATOR -->
+    <div class="calc-card">
+      <div class="calc-tabs">
+        <button class="calc-tab active" onclick="setCalcTab('margin',this)">Margin</button>
+        <button class="calc-tab" onclick="setCalcTab('pip',this)">Pip Value</button>
+        <button class="calc-tab" onclick="setCalcTab('profit',this)">Profit/Loss</button>
+      </div>
+
+      <!-- MARGIN TAB -->
+      <div id="tab-margin">
+        <div class="form-group"><label>Instrument</label>
+          <select id="m-instrument" onchange="calcMargin()">
+            <option value="1.0874">EURUSD (1.0874)</option>
+            <option value="2341.50">XAUUSD (2341.50)</option>
+            <option value="78.32">USOIL (78.32)</option>
+            <option value="38941">US30 (38941)</option>
+            <option value="67420">BTCUSD (67420)</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Volume (lots)</label><input type="number" id="m-lots" value="1" min="0.01" step="0.01" oninput="calcMargin()"/></div>
+        <div class="form-group"><label>Leverage</label>
+          <select id="m-leverage" onchange="calcMargin()">
+            <option value="2000">1:2000</option><option value="1000">1:1000</option><option value="500">1:500</option><option value="200">1:200</option><option value="100">1:100</option><option value="50">1:50</option>
+          </select>
+        </div>
+        <div class="result-grid">
+          <div class="result-box"><label>Required margin</label><div class="result-val" id="r-margin">—</div></div>
+          <div class="result-box"><label>Contract size</label><div class="result-val" id="r-contract">—</div></div>
+        </div>
+      </div>
+
+      <!-- PIP TAB -->
+      <div id="tab-pip" style="display:none;">
+        <div class="form-group"><label>Instrument</label>
+          <select id="p-instrument" onchange="calcPip()">
+            <option value="0.0001,1.0874">EURUSD</option>
+            <option value="0.01,2341.50">XAUUSD</option>
+            <option value="0.01,78.32">USOIL</option>
+            <option value="1,38941">US30</option>
+            <option value="1,67420">BTCUSD</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Volume (lots)</label><input type="number" id="p-lots" value="1" min="0.01" step="0.01" oninput="calcPip()"/></div>
+        <div class="form-group"><label>Account currency</label>
+          <select id="p-currency" onchange="calcPip()"><option value="1">USD</option><option value="0.92">EUR</option><option value="0.79">GBP</option></select>
+        </div>
+        <div class="result-grid">
+          <div class="result-box"><label>Pip value</label><div class="result-val positive" id="r-pip">—</div></div>
+          <div class="result-box"><label>Per 10 pips</label><div class="result-val" id="r-pip10">—</div></div>
+        </div>
+      </div>
+
+      <!-- PROFIT TAB -->
+      <div id="tab-profit" style="display:none;">
+        <div class="form-group"><label>Instrument</label>
+          <select id="pl-instrument" onchange="calcPL()">
+            <option value="forex">EURUSD (Forex)</option>
+            <option value="gold">XAUUSD (Gold)</option>
+            <option value="oil">USOIL (Oil)</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Trade direction</label>
+          <select id="pl-dir" onchange="calcPL()"><option value="buy">Buy (Long)</option><option value="sell">Sell (Short)</option></select>
+        </div>
+        <div class="form-group"><label>Volume (lots)</label><input type="number" id="pl-lots" value="1" min="0.01" step="0.01" oninput="calcPL()"/></div>
+        <div class="form-group"><label>Open price</label><input type="number" id="pl-open" value="1.0850" step="0.0001" oninput="calcPL()"/></div>
+        <div class="form-group"><label>Close price</label><input type="number" id="pl-close" value="1.0900" step="0.0001" oninput="calcPL()"/></div>
+        <div class="result-grid">
+          <div class="result-box"><label>Profit / Loss</label><div class="result-val" id="r-pl">—</div></div>
+          <div class="result-box"><label>Pips moved</label><div class="result-val" id="r-pips">—</div></div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem;text-align:center;">
+        <a href="register.html" class="btn btn-primary" style="width:100%;">Start trading now →</a>
+      </div>
+    </div>
+
+    <!-- RIGHT INFO -->
+    <div>
+      <div class="section-label">How it works</div>
+      <div class="section-title" style="font-size:1.4rem;">Understand your trade</div>
+      <p class="section-sub">Use these calculators to understand the cost and risk before opening any position.</p>
+      <div class="info-cards">
+        <div class="info-card"><h4>🧮 Margin calculator</h4><p>Calculate how much margin (collateral) is required to open and hold a specific position based on your leverage.</p></div>
+        <div class="info-card"><h4>📏 Pip value</h4><p>A pip is the smallest price move in forex. Knowing the pip value helps you understand the monetary value of each price movement.</p></div>
+        <div class="info-card"><h4>💰 Profit/Loss</h4><p>Estimate potential profit or loss before entering a trade. Input your open and close prices to see the expected outcome.</p></div>
+        <div class="info-card"><h4>⚖️ Leverage explained</h4><p>Leverage lets you control a larger position with a smaller deposit. Higher leverage means higher potential gain — and higher potential risk.</p></div>
+      </div>
+      <div style="background:rgba(255,107,53,.07);border:1px solid rgba(255,107,53,.2);border-radius:14px;padding:1.5rem;">
+        <h4 style="margin-bottom:.6rem;">⚠️ Risk warning</h4>
+        <p style="font-size:14px;color:var(--muted);line-height:1.8;">These calculations are for educational purposes only. Actual results may vary due to slippage, spreads, and overnight swaps. Always use a demo account before trading real funds. CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="logo" style="font-size:20px;">Trade<span>X</span></a><p>Professional trading tools and calculators.</p></div>
+    <div class="footer-col"><h5>Tools</h5><ul><li><a href="calculator.html">Calculator</a></li><li><a href="markets.html">Markets</a></li></ul></div>
+    <div class="footer-col"><h5>Account</h5><ul><li><a href="register.html">Open account</a></li><li><a href="accounts.html">Account types</a></li></ul></div>
+    <div class="footer-col"><h5>Company</h5><ul><li><a href="about.html">About</a></li></ul></div>
+    <div class="footer-col"><h5>Legal</h5><ul><li><a href="#">Risk Disclosure</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 TradeX.</p><div class="footer-links"><a href="#">Privacy</a><a href="#">Risk Disclosure</a></div></div>
+  <div class="footer-disclaimer">Risk Warning: Trading CFDs involves significant risk of loss. Calculators are for educational purposes only.</div>
+</footer>
+</div>
+<script>
+function setCalcTab(tab,btn){
+  ['margin','pip','profit'].forEach(t=>document.getElementById('tab-'+t).style.display='none');
+  document.querySelectorAll('.calc-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+tab).style.display='block';
+  btn.classList.add('active');
+}
+function calcMargin(){
+  const price=parseFloat(document.getElementById('m-instrument').value);
+  const lots=parseFloat(document.getElementById('m-lots').value)||1;
+  const lev=parseFloat(document.getElementById('m-leverage').value)||2000;
+  const contract=lots*100000;
+  const margin=(contract*price)/lev;
+  document.getElementById('r-margin').textContent='$'+margin.toFixed(2);
+  document.getElementById('r-contract').textContent=contract.toLocaleString();
+}
+function calcPip(){
+  const [pip,price]=document.getElementById('p-instrument').value.split(',').map(Number);
+  const lots=parseFloat(document.getElementById('p-lots').value)||1;
+  const fx=parseFloat(document.getElementById('p-currency').value)||1;
+  const val=(pip*100000*lots)/price*fx;
+  document.getElementById('r-pip').textContent='$'+(val).toFixed(2);
+  document.getElementById('r-pip10').textContent='$'+(val*10).toFixed(2);
+}
+function calcPL(){
+  const type=document.getElementById('pl-instrument').value;
+  const dir=document.getElementById('pl-dir').value;
+  const lots=parseFloat(document.getElementById('pl-lots').value)||1;
+  const open=parseFloat(document.getElementById('pl-open').value);
+  const close=parseFloat(document.getElementById('pl-close').value);
+  const multiplier=type==='forex'?100000:type==='gold'?100:1000;
+  let pips=(close-open);
+  if(dir==='sell')pips*=-1;
+  const pl=pips*multiplier*lots;
+  const pipCount=Math.abs((close-open)/(type==='forex'?0.0001:0.01));
+  const el=document.getElementById('r-pl');
+  el.textContent=(pl>=0?'+':'')+'$'+pl.toFixed(2);
+  el.className='result-val '+(pl>=0?'positive':'negative');
+  document.getElementById('r-pips').textContent=pipCount.toFixed(1)+' pips';
+}
+calcMargin();calcPip();calcPL();
+</script>
+<script src="config.js"></script>
+<script>
+if (TradeXAPI.isLoggedIn()) {
+  const na = document.getElementById('navActions');
+  if (na) na.innerHTML = '<a href="dashboard.html" class="btn btn-primary">Dashboard</a>';
+}
+</script>
+</body>
+</html>

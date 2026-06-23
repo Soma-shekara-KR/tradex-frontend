@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Markets – TradeX</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.page-hero{padding:80px 5% 60px;background:var(--dark);border-bottom:1px solid var(--border);}
+.page-hero h1{font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-bottom:.8rem;}
+.page-hero p{color:var(--muted);font-size:1.05rem;max-width:560px;}
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:2rem;}
+.filter-btn{padding:8px 18px;border-radius:100px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--muted);transition:all .18s;font-family:inherit;}
+.filter-btn:hover,.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.markets-big-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--border);}
+.markets-big-table thead th{background:rgba(255,255,255,.03);padding:14px 18px;text-align:left;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+.markets-big-table tbody tr{border-bottom:1px solid var(--border);transition:background .15s;cursor:pointer;}
+.markets-big-table tbody tr:last-child{border-bottom:none;}
+.markets-big-table tbody tr:hover{background:rgba(255,255,255,.03);}
+.markets-big-table td{padding:16px 18px;font-size:14px;}
+.sparkline{display:flex;align-items:flex-end;gap:2px;height:32px;}
+.spark-bar{width:4px;border-radius:2px 2px 0 0;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Trade<span>X</span></a>
+  <ul class="nav-links">
+    <li><a href="markets.html" class="active">Markets</a></li>
+    <li><a href="platforms.html">Platforms</a></li>
+    <li><a href="accounts.html">Accounts</a></li>
+    <li><a href="calculator.html">Calculator</a></li>
+    <li><a href="calendar.html">Calendar</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-actions" id="navActions"><a href="login.html" class="btn btn-ghost">Sign in</a><a href="register.html" class="btn btn-primary">Register</a></div>
+</nav>
+<div class="page-wrap">
+<div class="page-hero">
+  <div class="section-label">Global instruments</div>
+  <h1>Markets</h1>
+  <p>Trade 1,000+ instruments across forex, commodities, stocks, indices, and crypto with the best conditions.</p>
+</div>
+<section style="background:var(--black);">
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" onclick="filterMarket('all',this)">All</button>
+    <button class="filter-btn" onclick="filterMarket('forex',this)">Forex</button>
+    <button class="filter-btn" onclick="filterMarket('metals',this)">Metals</button>
+    <button class="filter-btn" onclick="filterMarket('energy',this)">Energy</button>
+    <button class="filter-btn" onclick="filterMarket('indices',this)">Indices</button>
+    <button class="filter-btn" onclick="filterMarket('stocks',this)">Stocks</button>
+    <button class="filter-btn" onclick="filterMarket('crypto',this)">Crypto</button>
+  </div>
+  <table class="markets-big-table" id="marketsTable">
+    <thead><tr><th>#</th><th>Instrument</th><th>Bid</th><th>Ask</th><th>Spread</th><th>24h Change</th><th>Leverage</th><th>Trend</th><th></th></tr></thead>
+    <tbody id="marketsTbody"></tbody>
+  </table>
+</section>
+<section style="background:var(--dark);padding:60px 5%;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;text-align:center;"><div style="font-size:2rem;margin-bottom:.5rem;">💱</div><h4 style="margin-bottom:.4rem;">Forex CFDs</h4><p style="font-size:13px;color:var(--muted);">70+ major, minor & exotic pairs. Spreads from 0.1 pip.</p></div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;text-align:center;"><div style="font-size:2rem;margin-bottom:.5rem;">🥇</div><h4 style="margin-bottom:.4rem;">Metals</h4><p style="font-size:13px;color:var(--muted);">Gold, silver, platinum & more. Up to 1:2000 leverage.</p></div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;text-align:center;"><div style="font-size:2rem;margin-bottom:.5rem;">🛢️</div><h4 style="margin-bottom:.4rem;">Energy</h4><p style="font-size:13px;color:var(--muted);">WTI & Brent crude, natural gas. Tight spreads.</p></div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;text-align:center;"><div style="font-size:2rem;margin-bottom:.5rem;">📈</div><h4 style="margin-bottom:.4rem;">Indices</h4><p style="font-size:13px;color:var(--muted);">US30, S&P500, NASDAQ, DAX, FTSE and more.</p></div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;text-align:center;"><div style="font-size:2rem;margin-bottom:.5rem;">🏢</div><h4 style="margin-bottom:.4rem;">Stocks CFDs</h4><p style="font-size:13px;color:var(--muted);">500+ stocks including AAPL, TSLA, AMZN, MSFT.</p></div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;text-align:center;"><div style="font-size:2rem;margin-bottom:.5rem;">₿</div><h4 style="margin-bottom:.4rem;">Crypto CFDs</h4><p style="font-size:13px;color:var(--muted);">BTC, ETH, SOL, XRP and 100+ more cryptocurrencies.</p></div>
+  </div>
+</section>
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="logo" style="font-size:20px;">Trade<span>X</span></a><p>Access global markets with industry-leading conditions.</p></div>
+    <div class="footer-col"><h5>Markets</h5><ul><li><a href="markets.html">Forex CFD</a></li><li><a href="markets.html">Commodities</a></li><li><a href="markets.html">Stocks</a></li><li><a href="markets.html">Indices</a></li><li><a href="markets.html">Crypto</a></li></ul></div>
+    <div class="footer-col"><h5>Tools</h5><ul><li><a href="calculator.html">Calculator</a></li><li><a href="calendar.html">Economic Calendar</a></li><li><a href="blog.html">Market News</a></li></ul></div>
+    <div class="footer-col"><h5>Account</h5><ul><li><a href="register.html">Open account</a></li><li><a href="login.html">Sign in</a></li><li><a href="accounts.html">Account types</a></li></ul></div>
+    <div class="footer-col"><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="about.html">Contact</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 TradeX.</p><div class="footer-links"><a href="#">Privacy</a><a href="#">Risk Disclosure</a></div></div>
+  <div class="footer-disclaimer">Risk Warning: Trading CFDs involves significant risk. You may lose all your invested capital.</div>
+</footer>
+</div>
+<script src="config.js"></script>
+<script>
+// Show "Dashboard" instead of "Sign in" if already logged in
+if (TradeXAPI.isLoggedIn()) {
+  document.getElementById('navActions').innerHTML =
+    '<a href="dashboard.html" class="btn btn-primary">Dashboard</a>';
+}
+
+const CATEGORY_META = {
+  forex:   { lev: '1:2000' },
+  metals:  { lev: '1:2000' },
+  energy:  { lev: '1:200'  },
+  indices: { lev: '1:500'  },
+  stocks:  { lev: '1:20'   },
+  crypto:  { lev: '1:100'  },
+};
+
+let instruments = [];   // static metadata from backend (name, category, leverage, spread)
+let livePrices  = {};   // symbol -> {bid, ask, change}
+let currentCat  = 'all';
+
+function spark(up) {
+  const h = [30,45,35,55,40,60,50,70,55,80];
+  return `<div class="sparkline">${h.map((v,i) =>
+    `<div class="spark-bar" style="height:${v}%;background:${up ? 'var(--green)' : 'var(--red)'};opacity:${.4 + i*.06};"></div>`
+  ).join('')}</div>`;
+}
+
+function renderTable(cat) {
+  const rows = instruments.filter(m => cat === 'all' || m.category === cat);
+  document.getElementById('marketsTbody').innerHTML = rows.map((m, i) => {
+    const price = livePrices[m.symbol] || {};
+    const bid = price.bid ?? '—';
+    const ask = price.ask ?? '—';
+    const change = price.change ?? 0;
+    const up = change >= 0;
+    const changePct = price.bid ? ((change / price.bid) * 100).toFixed(2) : '0.00';
+    return `
+    <tr data-symbol="${m.symbol}">
+      <td style="color:var(--muted);font-size:13px;">${i + 1}</td>
+      <td><div class="asset-name">${m.symbol}</div><div class="asset-sub">${m.name}</div></td>
+      <td class="td-bid">${bid}</td>
+      <td class="td-ask">${ask}</td>
+      <td style="color:var(--muted);">${m.spread}</td>
+      <td class="td-change ${up ? 'change-up' : 'change-dn'}">${up ? '▲' : '▼'} ${changePct}%</td>
+      <td style="color:var(--muted);">1:${m.leverage}</td>
+      <td>${spark(up)}</td>
+      <td><button class="btn btn-primary btn-sm" onclick="quickTrade('${m.symbol}', this)">Trade</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function filterMarket(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTable(cat);
+}
+
+async function loadInstruments() {
+  try {
+    const res = await TradeXAPI.getInstruments();
+    instruments = res.data;
+    await refreshPrices();
+    renderTable('all');
+  } catch (err) {
+    document.getElementById('marketsTbody').innerHTML =
+      `<tr><td colspan="9" style="text-align:center;padding:2rem;color:var(--red);">Failed to load markets: ${err.message}</td></tr>`;
+  }
+}
+
+async function refreshPrices() {
+  try {
+    const res = await TradeXAPI.getPrices();
+    livePrices = res.data;
+    // Update only the price cells in place (avoids full re-render flicker)
+    document.querySelectorAll('#marketsTbody tr').forEach(row => {
+      const sym = row.dataset.symbol;
+      const p = livePrices[sym];
+      if (!p) return;
+      const bidCell = row.querySelector('.td-bid');
+      const askCell = row.querySelector('.td-ask');
+      const changeCell = row.querySelector('.td-change');
+      if (bidCell) { bidCell.textContent = p.bid; }
+      if (askCell) { askCell.textContent = p.ask; }
+      if (changeCell) {
+        const up = (p.change ?? 0) >= 0;
+        const changePct = p.bid ? ((p.change / p.bid) * 100).toFixed(2) : '0.00';
+        changeCell.className = `td-change ${up ? 'change-up' : 'change-dn'}`;
+        changeCell.textContent = `${up ? '▲' : '▼'} ${changePct}%`;
+      }
+    });
+  } catch (err) {
+    console.error('Price refresh failed:', err.message);
+  }
+}
+
+// Quick trade — opens a position directly from the markets table.
+async function quickTrade(symbol, btn) {
+  if (!TradeXAPI.isLoggedIn()) {
+    window.location.href = 'register.html';
+    return;
+  }
+
+  // Show a simple trade modal instead of firing blindly
+  showTradeModal(symbol);
+}
+
+// ── Trade Modal ───────────────────────────────────────────────────────────────
+function showTradeModal(symbol) {
+  // Remove existing modal if any
+  const existing = document.getElementById('tradeModal');
+  if (existing) existing.remove();
+
+  const price = livePrices[symbol] || {};
+  const bid = price.bid || '—';
+  const ask = price.ask || '—';
+
+  const modal = document.createElement('div');
+  modal.id = 'tradeModal';
+  modal.style.cssText = `
+    position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.75);
+    backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;
+  `;
+  modal.innerHTML = `
+    <div style="background:#1a1c22;border:1px solid rgba(255,255,255,.14);border-radius:18px;
+                padding:2rem;width:100%;max-width:400px;position:relative;font-family:Inter,sans-serif;">
+      <button onclick="document.getElementById('tradeModal').remove()"
+        style="position:absolute;top:14px;right:16px;background:none;border:none;
+               color:#9a9aaa;cursor:pointer;font-size:20px;line-height:1;">×</button>
+
+      <div style="font-size:11px;color:var(--accent,#ff6b35);font-weight:600;
+                  letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem;">New position</div>
+      <h2 style="font-size:1.4rem;font-weight:700;margin-bottom:1.5rem;">${symbol}</h2>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.2rem;">
+        <div style="background:rgba(0,200,150,.08);border:1px solid rgba(0,200,150,.2);
+                    border-radius:10px;padding:.8rem;text-align:center;">
+          <div style="font-size:11px;color:#9a9aaa;margin-bottom:4px;">BUY (Ask)</div>
+          <div style="font-size:1.1rem;font-weight:700;color:#00c896;" id="modalAsk">${ask}</div>
+        </div>
+        <div style="background:rgba(255,77,106,.08);border:1px solid rgba(255,77,106,.2);
+                    border-radius:10px;padding:.8rem;text-align:center;">
+          <div style="font-size:11px;color:#9a9aaa;margin-bottom:4px;">SELL (Bid)</div>
+          <div style="font-size:1.1rem;font-weight:700;color:#ff4d6a;" id="modalBid">${bid}</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:1rem;">
+        <label style="font-size:13px;color:#9a9aaa;display:block;margin-bottom:6px;">Volume (lots)</label>
+        <input type="number" id="tradeVolume" value="0.1" min="0.01" step="0.01" max="100"
+          style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
+                 border-radius:8px;padding:11px 14px;font-size:14px;color:#fff;outline:none;font-family:inherit;"/>
+      </div>
+
+      <div style="margin-bottom:1rem;">
+        <label style="font-size:13px;color:#9a9aaa;display:block;margin-bottom:6px;">Stop Loss (optional)</label>
+        <input type="number" id="tradeStopLoss" placeholder="e.g. 2300"
+          style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
+                 border-radius:8px;padding:11px 14px;font-size:14px;color:#fff;outline:none;font-family:inherit;"/>
+      </div>
+
+      <div style="margin-bottom:1.5rem;">
+        <label style="font-size:13px;color:#9a9aaa;display:block;margin-bottom:6px;">Take Profit (optional)</label>
+        <input type="number" id="tradeTakeProfit" placeholder="e.g. 2400"
+          style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
+                 border-radius:8px;padding:11px 14px;font-size:14px;color:#fff;outline:none;font-family:inherit;"/>
+      </div>
+
+      <div id="tradeModalError" style="display:none;background:rgba(255,77,106,.1);
+        border:1px solid rgba(255,77,106,.25);border-radius:8px;padding:10px 14px;
+        font-size:13px;color:#ff4d6a;margin-bottom:1rem;"></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button id="buyBtn" onclick="submitTrade('${symbol}','buy')"
+          style="padding:13px;border-radius:10px;font-size:14px;font-weight:700;
+                 background:#00c896;color:#000;border:none;cursor:pointer;">
+          ▲ BUY
+        </button>
+        <button id="sellBtn" onclick="submitTrade('${symbol}','sell')"
+          style="padding:13px;border-radius:10px;font-size:14px;font-weight:700;
+                 background:#ff4d6a;color:#fff;border:none;cursor:pointer;">
+          ▼ SELL
+        </button>
+      </div>
+      <p style="font-size:11px;color:#555;text-align:center;margin-top:.8rem;">
+        CFDs carry significant risk. You may lose more than you invest.
+      </p>
+    </div>
+  `;
+
+  // Close on backdrop click
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.remove();
+  });
+
+  document.body.appendChild(modal);
+
+  // Live price update inside modal
+  modal._priceInterval = setInterval(() => {
+    const p = livePrices[symbol];
+    if (!p) return;
+    const askEl = document.getElementById('modalAsk');
+    const bidEl = document.getElementById('modalBid');
+    if (askEl) askEl.textContent = p.ask;
+    if (bidEl) bidEl.textContent = p.bid;
+  }, 1000);
+
+  // Clear interval when modal closes
+  const observer = new MutationObserver(() => {
+    if (!document.getElementById('tradeModal')) {
+      clearInterval(modal._priceInterval);
+      observer.disconnect();
+    }
+  });
+  observer.observe(document.body, { childList: true });
+}
+
+async function submitTrade(symbol, side) {
+  const errEl  = document.getElementById('tradeModalError');
+  const buyBtn = document.getElementById('buyBtn');
+  const sellBtn = document.getElementById('sellBtn');
+  const volume   = parseFloat(document.getElementById('tradeVolume').value);
+  const stopLoss  = parseFloat(document.getElementById('tradeStopLoss').value)  || undefined;
+  const takeProfit = parseFloat(document.getElementById('tradeTakeProfit').value) || undefined;
+
+  errEl.style.display = 'none';
+
+  if (!volume || volume < 0.01) {
+    errEl.textContent = '⚠️ Minimum volume is 0.01 lots.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  buyBtn.disabled = true; sellBtn.disabled = true;
+  buyBtn.textContent = side === 'buy' ? '...' : '▲ BUY';
+  sellBtn.textContent = side === 'sell' ? '...' : '▼ SELL';
+
+  try {
+    // Get primary (non-demo) account
+    const accountsRes = await TradeXAPI.getAccounts();
+    const accounts = accountsRes.data;
+
+    if (!accounts || !accounts.length) throw new Error('No trading account found. Please go to the Accounts page to open one.');
+
+    // Prefer non-demo account with sufficient free margin
+    const account = accounts.find(a => !a.is_demo && parseFloat(a.free_margin) > 0)
+                 || accounts.find(a => !a.is_demo)
+                 || accounts[0];
+
+    if (!account) throw new Error('No active trading account found.');
+    if (!account.id) throw new Error('Account ID missing — please refresh and try again.');
+
+    await TradeXAPI.openTrade({
+      accountId:  account.id,
+      symbol,
+      side,
+      volume,
+      stopLoss,
+      takeProfit,
+    });
+
+    document.getElementById('tradeModal').remove();
+    showToast(`✅ ${side.toUpperCase()} ${volume} lot${volume !== 1 ? 's' : ''} ${symbol} opened!`, 'success');
+
+  } catch (err) {
+    errEl.textContent = '⚠️ ' + err.message;
+    errEl.style.display = 'block';
+    buyBtn.disabled = false; sellBtn.disabled = false;
+    buyBtn.textContent = '▲ BUY'; sellBtn.textContent = '▼ SELL';
+  }
+}
+
+loadInstruments();
+setInterval(refreshPrices, 2000); // poll live prices every 2s
+</script>
+</body>
+</html>

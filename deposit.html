@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Deposit & Withdraw – TradeX</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.dash-layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh;}
+.sidebar{background:var(--dark);border-right:1px solid var(--border);padding:80px 0 0;position:fixed;top:0;left:0;bottom:0;width:240px;display:flex;flex-direction:column;}
+.sidebar-nav{padding:20px 12px;flex:1;}
+.sidebar-nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;margin-bottom:4px;transition:all .18s;}
+.sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(255,107,53,.1);color:#fff;}
+.sidebar-section{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:16px 12px 8px;opacity:.6;}
+.sidebar-bottom{padding:16px 12px;border-top:1px solid var(--border);}
+.user-chip{display:flex;align-items:center;gap:10px;padding:10px 12px 20px;}
+.user-avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;}
+.main-content{margin-left:240px;padding:80px 0 0;}
+.page-body{padding:32px 40px 60px;}
+.tab-row{display:flex;gap:0;background:rgba(255,255,255,.05);border-radius:12px;padding:4px;margin-bottom:2rem;max-width:360px;}
+.tab-btn{flex:1;padding:10px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--muted);transition:all .18s;font-family:inherit;}
+.tab-btn.active{background:var(--card);color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);}
+.method-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:2rem;}
+.method-card{background:var(--card);border:2px solid var(--border);border-radius:12px;padding:1.2rem;text-align:center;cursor:pointer;transition:all .18s;}
+.method-card:hover,.method-card.selected{border-color:var(--accent);background:rgba(255,107,53,.05);}
+.method-icon{font-size:2rem;margin-bottom:.5rem;}
+.method-card h4{font-size:13px;font-weight:600;margin-bottom:2px;}
+.method-card p{font-size:11px;color:var(--green);}
+.amount-presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;}
+.preset-btn{padding:8px 16px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--muted);transition:all .18s;font-family:inherit;}
+.preset-btn:hover,.preset-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.form-max-width{max-width:500px;}
+.info-box{background:rgba(0,200,150,.07);border:1px solid rgba(0,200,150,.2);border-radius:10px;padding:1rem 1.2rem;font-size:13px;color:var(--muted);margin-bottom:1.5rem;}
+.history-table{width:100%;border-collapse:collapse;}
+.history-table th{font-size:11px;color:var(--muted);font-weight:600;text-align:left;padding:10px 0;border-bottom:1px solid var(--border);letter-spacing:.05em;text-transform:uppercase;}
+.history-table td{padding:14px 0;font-size:13px;border-bottom:1px solid rgba(255,255,255,.04);}
+.history-table tr:last-child td{border-bottom:none;}
+.status-badge{display:inline-block;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;}
+.status-completed{background:rgba(0,200,150,.1);color:var(--green);}
+.status-pending{background:rgba(255,188,46,.1);color:#febc2e;}
+.status-processing{background:rgba(124,111,255,.1);color:#7c6fff;}
+@media(max-width:900px){.sidebar{display:none;}.main-content{margin-left:0;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Trade<span>X</span></a>
+  <ul class="nav-links">
+    <li><a href="markets.html">Markets</a></li>
+    <li><a href="platforms.html">Platforms</a></li>
+    <li><a href="accounts.html">Accounts</a></li>
+    <li><a href="calculator.html">Calculator</a></li>
+    <li><a href="calendar.html">Calendar</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="index.html" class="btn btn-ghost btn-sm">← Home</a>
+    <a href="login.html" class="btn btn-outline btn-sm">Sign out</a>
+  </div>
+</nav>
+<div class="dash-layout">
+  <div class="sidebar">
+    <div style="padding:0 24px 20px;border-bottom:1px solid var(--border);">
+      <div class="user-chip">
+        <div class="user-avatar">JS</div>
+        <div><div style="font-size:14px;font-weight:600;">John Smith</div><div style="font-size:11px;color:var(--green);">● Verified</div></div>
+      </div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section">Main</div>
+      <a href="dashboard.html"><span>🏠</span>Dashboard</a>
+      <a href="markets.html"><span>📊</span>Markets</a>
+      <a href="markets.html"><span>💹</span>Open trade</a>
+      <a href="dashboard.html"><span>📋</span>My positions</a>
+      <div class="sidebar-section">Account</div>
+      <a href="deposit.html" class="active"><span>💰</span>Deposit</a>
+      <a href="deposit.html"><span>⬆️</span>Withdraw</a>
+      <a href="deposit.html"><span>🔄</span>Transfer</a>
+      <a href="dashboard.html"><span>📑</span>History</a>
+      <div class="sidebar-section">Settings</div>
+      <a href="profile.html"><span>👤</span>Profile</a>
+      <a href="profile.html"><span>🔐</span>Security</a>
+      <a href="profile.html"><span>🔔</span>Notifications</a>
+    </div>
+    <div class="sidebar-bottom">
+      <a href="login.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:14px;"><span>🚪</span>Sign out</a>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="page-body">
+      <h1 style="font-size:1.6rem;font-weight:700;margin-bottom:.4rem;">Funds</h1>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:2rem;">Deposit, withdraw, or transfer funds between your accounts.</p>
+
+      <!-- Balance bar -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:2rem;">
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Account balance</div>
+          <div style="font-size:1.6rem;font-weight:700;">$12,450.00</div>
+          <div style="font-size:12px;color:var(--green);margin-top:4px;">↑ Available to trade</div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Total deposited</div>
+          <div style="font-size:1.6rem;font-weight:700;">$11,500.00</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">Lifetime deposits</div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Total withdrawn</div>
+          <div style="font-size:1.6rem;font-weight:700;">$200.00</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">Lifetime withdrawals</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchFundTab('deposit',this)">💳 Deposit</button>
+        <button class="tab-btn" onclick="switchFundTab('withdraw',this)">⬆️ Withdraw</button>
+        <button class="tab-btn" onclick="switchFundTab('history',this)">📑 History</button>
+      </div>
+
+      <!-- DEPOSIT TAB -->
+      <div id="tab-deposit">
+        <div class="form-max-width">
+          <div style="font-size:15px;font-weight:600;margin-bottom:1rem;">Select payment method</div>
+          <div class="method-grid">
+            <div class="method-card selected" onclick="selectMethod(this)"><div class="method-icon">💳</div><h4>Visa / MC</h4><p>Instant</p></div>
+            <div class="method-card" onclick="selectMethod(this)"><div class="method-icon">🏦</div><h4>Bank wire</h4><p>1–2 days</p></div>
+            <div class="method-card" onclick="selectMethod(this)"><div class="method-icon">₿</div><h4>Crypto</h4><p>~10 min</p></div>
+            <div class="method-card" onclick="selectMethod(this)"><div class="method-icon">🌐</div><h4>Neteller</h4><p>Instant</p></div>
+            <div class="method-card" onclick="selectMethod(this)"><div class="method-icon">💰</div><h4>Skrill</h4><p>Instant</p></div>
+            <div class="method-card" onclick="selectMethod(this)"><div class="method-icon">📱</div><h4>UPI / IMPS</h4><p>Instant</p></div>
+          </div>
+
+          <div style="font-size:15px;font-weight:600;margin-bottom:1rem;">Amount</div>
+          <div class="amount-presets">
+            <button class="preset-btn" onclick="setAmount(100,this)">$100</button>
+            <button class="preset-btn active" onclick="setAmount(500,this)">$500</button>
+            <button class="preset-btn" onclick="setAmount(1000,this)">$1,000</button>
+            <button class="preset-btn" onclick="setAmount(5000,this)">$5,000</button>
+            <button class="preset-btn" onclick="setAmount(10000,this)">$10,000</button>
+          </div>
+          <div class="form-group">
+            <label>Enter amount (USD)</label>
+            <input type="number" id="depositAmount" value="500" min="10" placeholder="Minimum $10"/>
+          </div>
+          <div class="form-group">
+            <label>Card number</label>
+            <input type="text" placeholder="4242 4242 4242 4242" maxlength="19"/>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM / YY"/></div>
+            <div class="form-group"><label>CVV</label><input type="text" placeholder="123" maxlength="4"/></div>
+          </div>
+          <div class="info-box">⚡ Deposits via card are credited <strong>instantly</strong> to your trading account. No fees charged by TradeX.</div>
+          <button class="btn btn-primary btn-lg" style="width:100%;" onclick="confirmDeposit()">Deposit $500 →</button>
+          <p style="font-size:11px;color:#555;text-align:center;margin-top:.8rem;">🔒 256-bit SSL encrypted · PCI DSS certified</p>
+        </div>
+      </div>
+
+      <!-- WITHDRAW TAB -->
+      <div id="tab-withdraw" style="display:none;">
+        <div class="form-max-width">
+          <div class="info-box">⚡ TradeX processes withdrawals <strong>instantly</strong>. Funds arrive in your account within seconds to minutes depending on your bank.</div>
+          <div class="form-group"><label>Withdraw to</label>
+            <select><option>Visa ending in 4242 (registered card)</option><option>Bank account on file</option><option>Crypto wallet</option></select>
+          </div>
+          <div class="form-group"><label>Amount (USD)</label>
+            <input type="number" value="200" min="10" placeholder="Minimum $10"/></div>
+          <div style="background:var(--dark2);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin-bottom:1.5rem;font-size:13px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="color:var(--muted);">Available balance</span><strong>$12,450.00</strong></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="color:var(--muted);">Withdrawal fee</span><strong style="color:var(--green);">$0.00 (Free)</strong></div>
+            <div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:8px;"><span style="color:var(--muted);">You'll receive</span><strong style="color:var(--green);">$200.00</strong></div>
+          </div>
+          <button class="btn btn-primary btn-lg" style="width:100%;">Withdraw $200 →</button>
+        </div>
+      </div>
+
+      <!-- HISTORY TAB -->
+      <div id="tab-history" style="display:none;">
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;padding:0 1.5rem;">
+          <table class="history-table">
+            <thead><tr><th>Date</th><th>Type</th><th>Method</th><th>Amount</th><th>Status</th><th>Reference</th></tr></thead>
+            <tbody>
+              <tr><td>Jun 15, 2026</td><td>Deposit</td><td>💳 Visa</td><td style="color:var(--green);font-weight:600;">+$500.00</td><td><span class="status-badge status-completed">Completed</span></td><td style="color:var(--muted);font-size:12px;">TRX-8821047</td></tr>
+              <tr><td>Jun 12, 2026</td><td>Withdrawal</td><td>🏦 Bank</td><td style="color:var(--red);font-weight:600;">-$200.00</td><td><span class="status-badge status-completed">Completed</span></td><td style="color:var(--muted);font-size:12px;">TRX-8819334</td></tr>
+              <tr><td>Jun 8, 2026</td><td>Deposit</td><td>₿ Crypto</td><td style="color:var(--green);font-weight:600;">+$1,000.00</td><td><span class="status-badge status-completed">Completed</span></td><td style="color:var(--muted);font-size:12px;">TRX-8814821</td></tr>
+              <tr><td>Jun 1, 2026</td><td>Deposit</td><td>💳 Mastercard</td><td style="color:var(--green);font-weight:600;">+$2,000.00</td><td><span class="status-badge status-completed">Completed</span></td><td style="color:var(--muted);font-size:12px;">TRX-8809211</td></tr>
+              <tr><td>May 20, 2026</td><td>Deposit</td><td>🌐 Neteller</td><td style="color:var(--green);font-weight:600;">+$500.00</td><td><span class="status-badge status-completed">Completed</span></td><td style="color:var(--muted);font-size:12px;">TRX-8801774</td></tr>
+              <tr><td>May 10, 2026</td><td>Deposit</td><td>💳 Visa</td><td style="color:var(--green);font-weight:600;">+$7,500.00</td><td><span class="status-badge status-completed">Completed</span></td><td style="color:var(--muted);font-size:12px;">TRX-8791230</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<footer style="margin-left:240px;background:var(--dark);border-top:1px solid var(--border);padding:20px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+  <p style="font-size:12px;color:var(--muted);">© 2026 TradeX · All rights reserved</p>
+  <div style="display:flex;gap:1.5rem;">
+    <a href="#" style="font-size:12px;color:var(--muted);text-decoration:none;">Privacy Policy</a>
+    <a href="#" style="font-size:12px;color:var(--muted);text-decoration:none;">Risk Disclosure</a>
+    <a href="about.html" style="font-size:12px;color:var(--muted);text-decoration:none;">Help & Support</a>
+  </div>
+</footer>
+<script>
+function switchFundTab(tab,btn){
+  ['deposit','withdraw','history'].forEach(t=>document.getElementById('tab-'+t).style.display='none');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+tab).style.display='block';
+  btn.classList.add('active');
+}
+function selectMethod(el){document.querySelectorAll('.method-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');}
+function setAmount(val,btn){document.getElementById('depositAmount').value=val;document.querySelectorAll('.preset-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function confirmDeposit(){alert('✅ Deposit of $' + document.getElementById('depositAmount').value + ' processed successfully!\n\nFunds will appear in your account within seconds.');}
+</script>
+</body>
+</html>

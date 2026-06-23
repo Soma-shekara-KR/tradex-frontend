@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Profile & Settings – TradeX</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.dash-layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh;}
+.sidebar{background:var(--dark);border-right:1px solid var(--border);padding:80px 0 0;position:fixed;top:0;left:0;bottom:0;width:240px;display:flex;flex-direction:column;}
+.sidebar-nav{padding:20px 12px;flex:1;}
+.sidebar-nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;margin-bottom:4px;transition:all .18s;}
+.sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(255,107,53,.1);color:#fff;}
+.sidebar-section{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:16px 12px 8px;opacity:.6;}
+.sidebar-bottom{padding:16px 12px;border-top:1px solid var(--border);}
+.user-chip{display:flex;align-items:center;gap:10px;padding:10px 12px 20px;}
+.user-avatar-lg{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ff3d00);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#fff;margin:0 auto 1rem;}
+.main-content{margin-left:240px;padding:80px 0 0;}
+.page-body{padding:32px 40px 60px;}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.settings-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem;}
+.settings-card h3{font-size:15px;font-weight:600;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border);}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:14px;}
+.toggle-row:last-child{border-bottom:none;}
+.toggle-row span{color:var(--muted);font-size:12px;display:block;margin-top:2px;}
+.toggle{width:42px;height:24px;border-radius:100px;background:var(--border2);border:none;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0;}
+.toggle.on{background:var(--green);}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;}
+.toggle.on::after{transform:translateX(18px);}
+.kyc-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:14px;}
+.kyc-row:last-child{border-bottom:none;}
+.kyc-status{font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;}
+.kyc-ok{background:rgba(0,200,150,.1);color:var(--green);}
+.kyc-pending{background:rgba(255,188,46,.1);color:#febc2e;}
+.kyc-missing{background:rgba(255,77,106,.1);color:var(--red);}
+@media(max-width:900px){.sidebar{display:none;}.main-content{margin-left:0;}.settings-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Trade<span>X</span></a>
+  <ul class="nav-links">
+    <li><a href="markets.html">Markets</a></li>
+    <li><a href="platforms.html">Platforms</a></li>
+    <li><a href="accounts.html">Accounts</a></li>
+    <li><a href="calculator.html">Calculator</a></li>
+    <li><a href="calendar.html">Calendar</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="index.html" class="btn btn-ghost btn-sm">← Home</a>
+    <a href="login.html" class="btn btn-outline btn-sm">Sign out</a>
+  </div>
+</nav>
+<div class="dash-layout">
+  <div class="sidebar">
+    <div style="padding:0 24px 20px;border-bottom:1px solid var(--border);">
+      <div class="user-chip">
+        <div style="width:34px;height:34px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;">JS</div>
+        <div><div style="font-size:14px;font-weight:600;">John Smith</div><div style="font-size:11px;color:var(--green);">● Verified</div></div>
+      </div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="sidebar-section">Main</div>
+      <a href="dashboard.html"><span>🏠</span>Dashboard</a>
+      <a href="markets.html"><span>📊</span>Markets</a>
+      <a href="markets.html"><span>💹</span>Open trade</a>
+      <a href="dashboard.html"><span>📋</span>My positions</a>
+      <div class="sidebar-section">Account</div>
+      <a href="deposit.html"><span>💰</span>Deposit</a>
+      <a href="deposit.html"><span>⬆️</span>Withdraw</a>
+      <a href="deposit.html"><span>🔄</span>Transfer</a>
+      <a href="dashboard.html"><span>📑</span>History</a>
+      <div class="sidebar-section">Settings</div>
+      <a href="profile.html" class="active"><span>👤</span>Profile</a>
+      <a href="profile.html"><span>🔐</span>Security</a>
+      <a href="profile.html"><span>🔔</span>Notifications</a>
+    </div>
+    <div class="sidebar-bottom">
+      <a href="login.html" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:14px;"><span>🚪</span>Sign out</a>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="page-body">
+
+      <!-- Profile header -->
+      <div style="display:flex;align-items:center;gap:24px;margin-bottom:2.5rem;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;">
+        <div class="user-avatar-lg" style="margin:0;flex-shrink:0;">JS</div>
+        <div style="flex:1;">
+          <h1 style="font-size:1.4rem;font-weight:700;margin-bottom:4px;">John Smith</h1>
+          <p style="color:var(--muted);font-size:14px;">john.smith@example.com · Member since Jan 2025</p>
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+            <span style="background:rgba(0,200,150,.1);color:var(--green);font-size:11px;font-weight:700;padding:4px 12px;border-radius:100px;">✓ KYC Verified</span>
+            <span style="background:rgba(255,107,53,.1);color:var(--accent2);font-size:11px;font-weight:700;padding:4px 12px;border-radius:100px;">Standard Account</span>
+            <span style="background:rgba(255,255,255,.06);color:var(--muted);font-size:11px;font-weight:600;padding:4px 12px;border-radius:100px;">Account ID: TX-1084821</span>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-sm">Edit photo</button>
+      </div>
+
+      <div class="settings-grid">
+
+        <!-- Personal info -->
+        <div class="settings-card">
+          <h3>👤 Personal information</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group"><label>First name</label><input type="text" value="John"/></div>
+            <div class="form-group"><label>Last name</label><input type="text" value="Smith"/></div>
+          </div>
+          <div class="form-group"><label>Email address</label><input type="email" value="john.smith@example.com"/></div>
+          <div class="form-group"><label>Phone number</label><input type="tel" value="+91 98765 43210"/></div>
+          <div class="form-group"><label>Country</label><select><option selected>India</option><option>UAE</option><option>UK</option></select></div>
+          <div class="form-group"><label>Address</label><input type="text" value="123 MG Road, Bengaluru, Karnataka"/></div>
+          <button class="btn btn-primary btn-sm">Save changes</button>
+        </div>
+
+        <!-- Security -->
+        <div class="settings-card">
+          <h3>🔐 Security</h3>
+          <div class="form-group"><label>Current password</label><input type="password" placeholder="Enter current password"/></div>
+          <div class="form-group"><label>New password</label><input type="password" placeholder="Min. 8 characters"/></div>
+          <div class="form-group"><label>Confirm new password</label><input type="password" placeholder="Repeat new password"/></div>
+          <button class="btn btn-primary btn-sm" style="margin-bottom:1.5rem;">Change password</button>
+          <div style="border-top:1px solid var(--border);padding-top:1.2rem;">
+            <div class="toggle-row">
+              <div><strong>Two-factor authentication (2FA)</strong><span>Adds an extra layer of security to your account</span></div>
+              <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+            </div>
+            <div class="toggle-row">
+              <div><strong>Biometric login</strong><span>Face ID or fingerprint for mobile app</span></div>
+              <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+            </div>
+            <div class="toggle-row">
+              <div><strong>Login notifications</strong><span>Email alert on every new sign-in</span></div>
+              <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KYC status -->
+        <div class="settings-card">
+          <h3>📋 Verification status</h3>
+          <div class="kyc-row"><span>Identity document</span><span class="kyc-status kyc-ok">✓ Verified</span></div>
+          <div class="kyc-row"><span>Selfie verification</span><span class="kyc-status kyc-ok">✓ Verified</span></div>
+          <div class="kyc-row"><span>Proof of address</span><span class="kyc-status kyc-pending">⏳ Pending</span></div>
+          <div class="kyc-row"><span>Phone verification</span><span class="kyc-status kyc-ok">✓ Verified</span></div>
+          <div class="kyc-row"><span>Enhanced verification</span><span class="kyc-status kyc-missing">✗ Not submitted</span></div>
+          <div style="margin-top:1rem;background:rgba(255,188,46,.07);border:1px solid rgba(255,188,46,.2);border-radius:8px;padding:.8rem 1rem;font-size:13px;color:var(--muted);">
+            ⚠️ Upload proof of address to increase your daily withdrawal limit to $50,000.
+          </div>
+          <button class="btn btn-primary btn-sm" style="margin-top:1rem;">Upload documents →</button>
+        </div>
+
+        <!-- Notifications -->
+        <div class="settings-card">
+          <h3>🔔 Notifications</h3>
+          <div class="toggle-row">
+            <div><strong>Trade confirmations</strong><span>When a trade is opened or closed</span></div>
+            <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+          </div>
+          <div class="toggle-row">
+            <div><strong>Price alerts</strong><span>When your price alerts trigger</span></div>
+            <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+          </div>
+          <div class="toggle-row">
+            <div><strong>Margin call warnings</strong><span>When margin level drops below 100%</span></div>
+            <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+          </div>
+          <div class="toggle-row">
+            <div><strong>Deposit confirmations</strong><span>When funds are received</span></div>
+            <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+          </div>
+          <div class="toggle-row">
+            <div><strong>News & market updates</strong><span>Daily market briefings</span></div>
+            <button class="toggle" onclick="this.classList.toggle('on')"></button>
+          </div>
+          <div class="toggle-row">
+            <div><strong>Promotional offers</strong><span>Bonuses, competitions and offers</span></div>
+            <button class="toggle" onclick="this.classList.toggle('on')"></button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Danger zone -->
+      <div style="background:rgba(255,77,106,.05);border:1px solid rgba(255,77,106,.2);border-radius:14px;padding:1.5rem;margin-top:24px;">
+        <h3 style="font-size:15px;font-weight:600;color:var(--red);margin-bottom:.5rem;">⚠️ Danger zone</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:1rem;">These actions are permanent and cannot be undone. Please proceed with caution.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-sm" style="background:transparent;border:1px solid rgba(255,77,106,.4);color:var(--red);">Close all positions</button>
+          <button class="btn btn-sm" style="background:transparent;border:1px solid rgba(255,77,106,.4);color:var(--red);">Deactivate account</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<footer style="margin-left:240px;background:var(--dark);border-top:1px solid var(--border);padding:20px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+  <p style="font-size:12px;color:var(--muted);">© 2026 TradeX · All rights reserved</p>
+  <div style="display:flex;gap:1.5rem;">
+    <a href="#" style="font-size:12px;color:var(--muted);text-decoration:none;">Privacy Policy</a>
+    <a href="#" style="font-size:12px;color:var(--muted);text-decoration:none;">Risk Disclosure</a>
+  </div>
+</footer>
+</body>
+</html>

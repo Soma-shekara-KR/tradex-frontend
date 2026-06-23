@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Economic Calendar – TradeX</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.page-hero{padding:80px 5% 50px;background:var(--dark);border-bottom:1px solid var(--border);}
+.page-hero h1{font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-bottom:.8rem;}
+.cal-layout{display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start;}
+.cal-filters{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.cal-filters label{font-size:13px;color:var(--muted);margin:0;white-space:nowrap;}
+.date-tabs{display:flex;gap:6px;flex-wrap:wrap;}
+.date-tab{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--muted);transition:all .18s;font-family:inherit;}
+.date-tab:hover,.date-tab.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.impact-filter{display:flex;gap:6px;}
+.imp-btn{padding:6px 12px;border-radius:100px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--muted);transition:all .18s;font-family:inherit;}
+.imp-btn.high.active{background:rgba(255,77,106,.2);color:var(--red);border-color:var(--red);}
+.imp-btn.med.active{background:rgba(255,188,46,.15);color:#febc2e;border-color:#febc2e;}
+.imp-btn.low.active{background:rgba(0,200,150,.12);color:var(--green);border-color:var(--green);}
+.day-group{margin-bottom:2rem;}
+.day-header{font-size:13px;font-weight:700;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--border);margin-bottom:0;letter-spacing:.04em;text-transform:uppercase;}
+.event-row{display:grid;grid-template-columns:90px 40px 1fr 100px 100px 100px 120px;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.04);transition:background .15s;cursor:pointer;border-radius:0;}
+.event-row:hover{background:rgba(255,255,255,.03);}
+.event-row:last-child{border-bottom:none;}
+.ev-time{font-size:13px;font-weight:600;color:#fff;}
+.ev-flag{font-size:18px;}
+.ev-name{font-size:14px;font-weight:500;}
+.ev-country{font-size:11px;color:var(--muted);}
+.ev-impact{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.ev-impact.high{background:var(--red);}
+.ev-impact.med{background:#febc2e;}
+.ev-impact.low{background:var(--green);}
+.ev-val{font-size:13px;text-align:right;}
+.ev-val span{display:block;font-size:11px;color:var(--muted);}
+.ev-actual{font-weight:600;}
+.ev-actual.beat{color:var(--green);}
+.ev-actual.miss{color:var(--red);}
+.ev-actual.pending{color:var(--muted);}
+.table-header{display:grid;grid-template-columns:90px 40px 1fr 100px 100px 100px 120px;gap:12px;padding:10px 16px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+.sidebar-widget{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:20px;}
+.sidebar-widget h4{font-size:14px;font-weight:600;margin-bottom:1rem;}
+.upcoming-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:13px;}
+.upcoming-item:last-child{border-bottom:none;}
+.up-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.up-info strong{display:block;font-size:13px;margin-bottom:2px;}
+.up-info span{font-size:11px;color:var(--muted);}
+.legend-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:8px;}
+.leg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+@media(max-width:1100px){.event-row,.table-header{grid-template-columns:70px 36px 1fr 80px 80px 80px 100px;gap:8px;}}
+@media(max-width:900px){.cal-layout{grid-template-columns:1fr;}.event-row,.table-header{grid-template-columns:70px 30px 1fr 80px 80px;}.event-row > :nth-child(6),.event-row > :nth-child(7),.table-header > :nth-child(6),.table-header > :nth-child(7){display:none;}}
+@media(max-width:600px){.event-row,.table-header{grid-template-columns:60px 1fr 70px;}.event-row > :nth-child(2),.event-row > :nth-child(4),.event-row > :nth-child(5),.table-header > :nth-child(2),.table-header > :nth-child(4),.table-header > :nth-child(5){display:none;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Trade<span>X</span></a>
+  <ul class="nav-links">
+    <li><a href="markets.html">Markets</a></li>
+    <li><a href="platforms.html">Platforms</a></li>
+    <li><a href="accounts.html">Accounts</a></li>
+    <li><a href="calculator.html">Calculator</a></li>
+    <li><a href="calendar.html" class="active">Calendar</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-actions" id="navActions"><a href="login.html" class="btn btn-ghost">Sign in</a><a href="register.html" class="btn btn-primary">Register</a></div>
+</nav>
+<div class="page-wrap">
+<div class="page-hero">
+  <div class="section-label">Market tools</div>
+  <h1>Economic Calendar</h1>
+  <p>Stay ahead of market-moving events. Filter by impact, country, and date to plan your trades.</p>
+</div>
+
+<section style="background:var(--black);">
+  <!-- Filters -->
+  <div class="cal-filters">
+    <label>Date:</label>
+    <div class="date-tabs">
+      <button class="date-tab" onclick="setDay('yesterday',this)">Yesterday</button>
+      <button class="date-tab active" onclick="setDay('today',this)">Today</button>
+      <button class="date-tab" onclick="setDay('tomorrow',this)">Tomorrow</button>
+      <button class="date-tab" onclick="setDay('week',this)">This week</button>
+    </div>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <label>Impact:</label>
+      <div class="impact-filter">
+        <button class="imp-btn high active" onclick="toggleImpact('high',this)">● High</button>
+        <button class="imp-btn med active" onclick="toggleImpact('med',this)">● Medium</button>
+        <button class="imp-btn low" onclick="toggleImpact('low',this)">● Low</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cal-layout">
+    <!-- CALENDAR MAIN -->
+    <div>
+      <!-- TODAY -->
+      <div class="day-group" id="group-today">
+        <div class="day-header" id="day-title">📅 Today — Wednesday, June 17, 2026</div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+          <div class="table-header">
+            <span>Time</span><span>Flag</span><span>Event</span><span style="text-align:right">Forecast</span><span style="text-align:right">Previous</span><span style="text-align:right">Actual</span><span style="text-align:right">Action</span>
+          </div>
+          <div id="calEvents"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div>
+      <div class="sidebar-widget">
+        <h4>🔴 High impact this week</h4>
+        <div class="upcoming-item"><div class="up-dot" style="background:var(--red)"></div><div class="up-info"><strong>US CPI (Jun)</strong><span>Wed Jun 18 · 12:30 UTC</span></div></div>
+        <div class="upcoming-item"><div class="up-dot" style="background:var(--red)"></div><div class="up-info"><strong>Fed Interest Rate Decision</strong><span>Wed Jun 18 · 18:00 UTC</span></div></div>
+        <div class="upcoming-item"><div class="up-dot" style="background:var(--red)"></div><div class="up-info"><strong>FOMC Press Conference</strong><span>Wed Jun 18 · 18:30 UTC</span></div></div>
+        <div class="upcoming-item"><div class="up-dot" style="background:var(--red)"></div><div class="up-info"><strong>US Retail Sales (MoM)</strong><span>Thu Jun 19 · 12:30 UTC</span></div></div>
+        <div class="upcoming-item"><div class="up-dot" style="background:var(--red)"></div><div class="up-info"><strong>UK CPI (YoY)</strong><span>Thu Jun 19 · 06:00 UTC</span></div></div>
+        <div class="upcoming-item"><div class="up-dot" style="background:var(--red)"></div><div class="up-info"><strong>ECB President Speech</strong><span>Fri Jun 20 · 08:00 UTC</span></div></div>
+      </div>
+
+      <div class="sidebar-widget">
+        <h4>📖 Impact legend</h4>
+        <div class="legend-row"><div class="leg-dot" style="background:var(--red)"></div> High — Major market mover</div>
+        <div class="legend-row"><div class="leg-dot" style="background:#febc2e"></div> Medium — Moderate volatility</div>
+        <div class="legend-row"><div class="leg-dot" style="background:var(--green)"></div> Low — Minor impact</div>
+      </div>
+
+      <div class="sidebar-widget">
+        <h4>💡 Trading tip</h4>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7;">High-impact events like Fed rate decisions and CPI reports can cause rapid, large price moves. Consider widening your stop-loss or reducing position size before major releases.</p>
+        <a href="calculator.html" style="display:inline-block;margin-top:1rem;font-size:13px;color:var(--accent);text-decoration:none;">Use risk calculator →</a>
+      </div>
+
+      <div class="sidebar-widget">
+        <h4>🌍 Filter by country</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button class="date-tab active" style="padding:5px 10px;font-size:12px;border-radius:6px;">All</button>
+          <button class="date-tab" style="padding:5px 10px;font-size:12px;border-radius:6px;">🇺🇸 USD</button>
+          <button class="date-tab" style="padding:5px 10px;font-size:12px;border-radius:6px;">🇪🇺 EUR</button>
+          <button class="date-tab" style="padding:5px 10px;font-size:12px;border-radius:6px;">🇬🇧 GBP</button>
+          <button class="date-tab" style="padding:5px 10px;font-size:12px;border-radius:6px;">🇯🇵 JPY</button>
+          <button class="date-tab" style="padding:5px 10px;font-size:12px;border-radius:6px;">🇨🇦 CAD</button>
+          <button class="date-tab" style="padding:5px 10px;font-size:12px;border-radius:6px;">🇦🇺 AUD</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="logo" style="font-size:20px;">Trade<span>X</span></a><p>Stay informed and trade with confidence.</p></div>
+    <div class="footer-col"><h5>Tools</h5><ul><li><a href="calendar.html">Economic Calendar</a></li><li><a href="calculator.html">Calculator</a></li><li><a href="blog.html">Market Analysis</a></li></ul></div>
+    <div class="footer-col"><h5>Trading</h5><ul><li><a href="markets.html">Markets</a></li><li><a href="accounts.html">Accounts</a></li></ul></div>
+    <div class="footer-col"><h5>Company</h5><ul><li><a href="about.html">About</a></li></ul></div>
+    <div class="footer-col"><h5>Legal</h5><ul><li><a href="#">Risk Disclosure</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 TradeX.</p><div class="footer-links"><a href="#">Privacy</a><a href="#">Risk Disclosure</a></div></div>
+  <div class="footer-disclaimer">Risk Warning: Economic data releases can cause sudden large price moves. Always use stop-losses and manage your risk carefully.</div>
+</footer>
+</div>
+
+<script>
+const events = [
+  {time:'02:00',flag:'🇨🇳',country:'CNY',name:'PBoC Interest Rate Decision',impact:'high',forecast:'3.45%',previous:'3.45%',actual:'3.45%',status:'beat'},
+  {time:'06:00',flag:'🇩🇪',country:'EUR',name:'Germany ZEW Economic Sentiment',impact:'med',forecast:'48.2',previous:'47.1',actual:'51.3',status:'beat'},
+  {time:'07:00',flag:'🇬🇧',country:'GBP',name:'UK Claimant Count Change',impact:'med',forecast:'18.2K',previous:'22.1K',actual:'19.8K',status:'beat'},
+  {time:'09:00',flag:'🇪🇺',country:'EUR',name:'Eurozone Trade Balance',impact:'low',forecast:'€18.5B',previous:'€17.9B',actual:'—',status:'pending'},
+  {time:'12:30',flag:'🇺🇸',country:'USD',name:'US Building Permits (MoM)',impact:'med',forecast:'-1.2%',previous:'-3.4%',actual:'—',status:'pending'},
+  {time:'12:30',flag:'🇺🇸',country:'USD',name:'US Housing Starts',impact:'med',forecast:'1.37M',previous:'1.36M',actual:'—',status:'pending'},
+  {time:'13:15',flag:'🇺🇸',country:'USD',name:'US Industrial Production (MoM)',impact:'high',forecast:'0.3%',previous:'-0.3%',actual:'—',status:'pending'},
+  {time:'14:00',flag:'🇺🇸',country:'USD',name:'Fed Chair Powell Speech',impact:'high',forecast:'—',previous:'—',actual:'—',status:'pending'},
+  {time:'15:30',flag:'🇺🇸',country:'USD',name:'US Crude Oil Inventories',impact:'med',forecast:'-2.1M',previous:'-4.5M',actual:'—',status:'pending'},
+  {time:'18:00',flag:'🇳🇿',country:'NZD',name:'RBNZ Interest Rate Decision',impact:'high',forecast:'5.25%',previous:'5.50%',actual:'—',status:'pending'},
+  {time:'21:00',flag:'🇯🇵',country:'JPY',name:'Japan Trade Balance',impact:'low',forecast:'¥-620B',previous:'¥-582B',actual:'—',status:'pending'},
+  {time:'23:30',flag:'🇦🇺',country:'AUD',name:'Australia Employment Change',impact:'high',forecast:'25.1K',previous:'38.5K',actual:'—',status:'pending'},
+];
+
+const activeImpacts = new Set(['high','med']);
+
+function renderEvents() {
+  const el = document.getElementById('calEvents');
+  const filtered = events.filter(e => activeImpacts.has(e.impact));
+  if (!filtered.length) {
+    el.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--muted);font-size:14px;">No events match the current filters.</div>';
+    return;
+  }
+  el.innerHTML = filtered.map(e => {
+    const impColor = e.impact==='high'?'var(--red)':e.impact==='med'?'#febc2e':'var(--green)';
+    const actColor = e.status==='beat'?'var(--green)':e.status==='miss'?'var(--red)':'var(--muted)';
+    const isNow = e.time === '13:15';
+    return `<div class="event-row" style="${isNow?'background:rgba(255,107,53,.05);border-left:3px solid var(--accent);':''}">
+      <div class="ev-time">${e.time}<div style="font-size:10px;color:var(--muted)">UTC</div></div>
+      <div style="font-size:20px;">${e.flag}</div>
+      <div>
+        <div class="ev-name" style="display:flex;align-items:center;gap:8px;">
+          <span style="width:8px;height:8px;border-radius:50%;background:${impColor};display:inline-block;flex-shrink:0;"></span>
+          ${e.name} ${isNow?'<span style="font-size:10px;background:var(--accent);color:#fff;padding:1px 6px;border-radius:4px;font-weight:700;">LIVE</span>':''}
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px;">${e.country}</div>
+      </div>
+      <div class="ev-val"><span>Forecast</span>${e.forecast}</div>
+      <div class="ev-val"><span>Previous</span>${e.previous}</div>
+      <div class="ev-val"><span>Actual</span><strong style="color:${actColor}">${e.actual}</strong></div>
+      <div style="text-align:right;">${e.status==='pending'?`<a href="register.html" class="btn btn-primary btn-sm">Set alert</a>`:`<span style="font-size:11px;color:${actColor};font-weight:700;padding:3px 10px;border-radius:100px;background:${actColor}22;">${e.status==='beat'?'✓ Beat':'✗ Miss'}</span>`}</div>
+    </div>`;
+  }).join('');
+}
+
+function setDay(day, btn) {
+  document.querySelectorAll('.date-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const labels = {yesterday:'Tuesday, June 16, 2026',today:'Wednesday, June 17, 2026',tomorrow:'Thursday, June 18, 2026',week:'Week of June 17–21, 2026'};
+  document.getElementById('day-title').textContent = '📅 ' + (day==='today'?'Today — ':'') + labels[day];
+}
+
+function toggleImpact(level, btn) {
+  if (activeImpacts.has(level)) {
+    if (activeImpacts.size > 1) { activeImpacts.delete(level); btn.classList.remove('active'); }
+  } else {
+    activeImpacts.add(level); btn.classList.add('active');
+  }
+  renderEvents();
+}
+
+renderEvents();
+
+// Simulate live countdown
+setInterval(() => {
+  document.querySelectorAll('.ev-time').forEach(el => {
+    if(el.textContent.includes('13:15')) el.style.color = 'var(--accent)';
+  });
+}, 1000);
+</script>
+<script src="config.js"></script>
+<script>
+if (TradeXAPI.isLoggedIn()) {
+  const na = document.getElementById('navActions');
+  if (na) na.innerHTML = '<a href="dashboard.html" class="btn btn-primary">Dashboard</a>';
+}
+</script>
+</body>
+</html>

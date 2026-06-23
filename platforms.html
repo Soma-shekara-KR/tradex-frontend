@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Platforms – TradeX</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.page-hero{padding:80px 5% 60px;background:var(--dark);border-bottom:1px solid var(--border);}
+.page-hero h1{font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-bottom:.8rem;}
+.platform-card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:2rem;}
+.platform-card-inner{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.platform-card-inner.reverse{direction:rtl;}
+.platform-card-inner.reverse > *{direction:ltr;}
+.plat-info{padding:3rem;}
+.plat-info h2{font-size:1.8rem;font-weight:700;margin-bottom:.8rem;}
+.plat-info p{color:var(--muted);font-size:15px;margin-bottom:1.5rem;line-height:1.8;}
+.plat-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:2rem;}
+.plat-features li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);}
+.plat-features li::before{content:'✓';color:var(--green);font-weight:700;}
+.plat-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.plat-mock{background:var(--dark3);display:flex;flex-direction:column;justify-content:flex-end;min-height:320px;padding:24px;position:relative;overflow:hidden;}
+.plat-mock::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,107,53,.08),transparent);}
+.plat-label{background:rgba(255,255,255,.06);border:1px solid var(--border2);border-radius:8px;padding:8px 14px;font-size:12px;color:var(--muted);margin-bottom:8px;display:inline-block;}
+.plat-chart{display:flex;align-items:flex-end;gap:3px;height:120px;}
+.dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:3rem;}
+.dl-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;text-align:center;}
+.dl-icon{font-size:2.5rem;margin-bottom:.8rem;}
+.dl-card h4{font-size:1rem;font-weight:600;margin-bottom:.4rem;}
+.dl-card p{font-size:12px;color:var(--muted);margin-bottom:1rem;}
+@media(max-width:768px){.platform-card-inner{grid-template-columns:1fr;}.platform-card-inner.reverse{direction:ltr;}.plat-mock{min-height:200px;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Trade<span>X</span></a>
+  <ul class="nav-links">
+    <li><a href="markets.html">Markets</a></li>
+    <li><a href="platforms.html" class="active">Platforms</a></li>
+    <li><a href="accounts.html">Accounts</a></li>
+    <li><a href="calculator.html">Calculator</a></li>
+    <li><a href="calendar.html">Calendar</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-actions" id="navActions"><a href="login.html" class="btn btn-ghost">Sign in</a><a href="register.html" class="btn btn-primary">Register</a></div>
+</nav>
+<div class="page-wrap">
+<div class="page-hero">
+  <div class="section-label">Trading platforms</div>
+  <h1>Trade on any device</h1>
+  <p>Professional-grade tools available on desktop, web, and mobile. Same account, everywhere.</p>
+</div>
+<section style="background:var(--black);">
+
+  <!-- MT5 -->
+  <div class="platform-card">
+    <div class="platform-card-inner">
+      <div class="plat-info">
+        <span class="section-label">Most popular</span>
+        <h2>MetaTrader 5</h2>
+        <p>The industry-standard platform trusted by millions of traders globally. Advanced charting, automated strategies, and deep analytics all in one place.</p>
+        <ul class="plat-features">
+          <li>80+ built-in technical indicators</li>
+          <li>Expert Advisors for automated trading</li>
+          <li>Copy trading and social features</li>
+          <li>Full depth of market view</li>
+          <li>Multi-currency & multi-asset</li>
+          <li>Built-in economic calendar</li>
+        </ul>
+        <div class="plat-actions">
+          <a href="register.html" class="btn btn-primary">Download MT5</a>
+          <a href="register.html" class="btn btn-ghost">Try on demo</a>
+        </div>
+      </div>
+      <div class="plat-mock">
+        <div class="plat-label">XAUUSD · H4 · MetaTrader 5</div>
+        <div class="plat-chart" id="mt5Chart"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Web Terminal -->
+  <div class="platform-card">
+    <div class="platform-card-inner reverse">
+      <div class="plat-info">
+        <span class="section-label">No install needed</span>
+        <h2>Web Terminal</h2>
+        <p>Trade directly from your browser with no software installation. Full charting and trading functionality accessible from any computer worldwide.</p>
+        <ul class="plat-features">
+          <li>Launch from any browser instantly</li>
+          <li>Full charting with 50+ indicators</li>
+          <li>One-click buy/sell execution</li>
+          <li>Real-time position management</li>
+          <li>Integrated market news feed</li>
+          <li>Works on Mac, Windows, Linux</li>
+        </ul>
+        <div class="plat-actions">
+          <a href="register.html" class="btn btn-primary">Open Web Terminal</a>
+          <a href="register.html" class="btn btn-ghost">Demo account</a>
+        </div>
+      </div>
+      <div class="plat-mock" style="background:var(--dark2);">
+        <div class="plat-label">EURUSD · M15 · Web Terminal</div>
+        <div class="plat-chart" id="webChart"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile App -->
+  <div class="platform-card">
+    <div class="platform-card-inner">
+      <div class="plat-info">
+        <span class="section-label">iOS & Android</span>
+        <h2>TradeX Mobile App</h2>
+        <p>Trade, deposit, and withdraw from anywhere in the world. Our mobile app puts institutional-grade trading in your pocket.</p>
+        <ul class="plat-features">
+          <li>Full charting on mobile</li>
+          <li>Instant deposit & withdrawal</li>
+          <li>Face ID / fingerprint login</li>
+          <li>Price alerts & push notifications</li>
+          <li>Manage all accounts in one place</li>
+          <li>Available on iOS 14+ and Android 8+</li>
+        </ul>
+        <div class="plat-actions">
+          <a href="#" class="btn btn-primary">App Store</a>
+          <a href="#" class="btn btn-outline">Google Play</a>
+        </div>
+      </div>
+      <div class="plat-mock">
+        <div class="plat-label">BTCUSD · D1 · TradeX App</div>
+        <div class="plat-chart" id="appChart"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Download grid -->
+  <div class="dl-grid">
+    <div class="dl-card"><div class="dl-icon">🖥️</div><h4>Windows</h4><p>MT5 for Windows 7–11</p><a href="register.html" class="btn btn-outline btn-sm" style="width:100%;">Download</a></div>
+    <div class="dl-card"><div class="dl-icon">🍎</div><h4>macOS</h4><p>MT5 for macOS 10.13+</p><a href="register.html" class="btn btn-outline btn-sm" style="width:100%;">Download</a></div>
+    <div class="dl-card"><div class="dl-icon">📱</div><h4>iOS</h4><p>iPhone & iPad (iOS 14+)</p><a href="#" class="btn btn-outline btn-sm" style="width:100%;">App Store</a></div>
+    <div class="dl-card"><div class="dl-icon">🤖</div><h4>Android</h4><p>Android 8.0 and above</p><a href="#" class="btn btn-outline btn-sm" style="width:100%;">Google Play</a></div>
+    <div class="dl-card"><div class="dl-icon">🌐</div><h4>Web</h4><p>No download required</p><a href="register.html" class="btn btn-primary btn-sm" style="width:100%;">Launch now</a></div>
+  </div>
+
+</section>
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="logo" style="font-size:20px;">Trade<span>X</span></a><p>Professional trading platforms for every device.</p></div>
+    <div class="footer-col"><h5>Platforms</h5><ul><li><a href="platforms.html">MT5</a></li><li><a href="platforms.html">MT4</a></li><li><a href="platforms.html">Web Terminal</a></li><li><a href="platforms.html">Mobile App</a></li></ul></div>
+    <div class="footer-col"><h5>Trading</h5><ul><li><a href="markets.html">Markets</a></li><li><a href="accounts.html">Accounts</a></li></ul></div>
+    <div class="footer-col"><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="about.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h5>Legal</h5><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Risk Disclosure</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 TradeX.</p><div class="footer-links"><a href="#">Privacy</a><a href="#">Risk Disclosure</a></div></div>
+  <div class="footer-disclaimer">Risk Warning: Trading CFDs involves significant risk of loss.</div>
+</footer>
+</div>
+<script>
+function makeChart(id,color,seed){
+  const el=document.getElementById(id);
+  const h=Array.from({length:24},(_,i)=>30+Math.abs(Math.sin((i+seed)*.7)*60));
+  el.innerHTML=h.map((v,i)=>`<div style="flex:1;height:${v}%;background:${color};opacity:${.5+i*.02};border-radius:3px 3px 0 0;"></div>`).join('');
+}
+makeChart('mt5Chart','var(--green)',0);
+makeChart('webChart','var(--accent)',3);
+makeChart('appChart','#7c6fff',6);
+</script>
+<script src="config.js"></script>
+<script>
+if (TradeXAPI.isLoggedIn()) {
+  const na = document.getElementById('navActions');
+  if (na) na.innerHTML = '<a href="dashboard.html" class="btn btn-primary">Dashboard</a>';
+}
+</script>
+</body>
+</html>

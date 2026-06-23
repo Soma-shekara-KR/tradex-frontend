@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Blog – TradeX</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.page-hero{padding:80px 5% 60px;background:var(--dark);border-bottom:1px solid var(--border);}
+.page-hero h1{font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-bottom:.8rem;}
+.blog-cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2.5rem;}
+.cat-btn{padding:7px 16px;border-radius:100px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--muted);transition:all .18s;font-family:inherit;}
+.cat-btn:hover,.cat-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.blog-featured{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:2.5rem;}
+.blog-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .2s;text-decoration:none;color:var(--text);}
+.blog-card:hover{transform:translateY(-3px);}
+.blog-thumb{height:200px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden;}
+.blog-body{padding:1.5rem;}
+.blog-meta{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin-bottom:.8rem;}
+.blog-cat-tag{background:rgba(255,107,53,.1);color:var(--accent2);padding:2px 10px;border-radius:100px;font-size:11px;font-weight:600;}
+.blog-card h3{font-size:1.05rem;font-weight:700;margin-bottom:.5rem;line-height:1.4;}
+.blog-card p{font-size:13px;color:var(--muted);line-height:1.6;}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
+.newsletter{background:linear-gradient(135deg,rgba(255,107,53,.1),rgba(10,10,10,0));border:1px solid rgba(255,107,53,.2);border-radius:18px;padding:3rem;text-align:center;margin-top:3rem;}
+.newsletter h3{font-size:1.4rem;font-weight:700;margin-bottom:.5rem;}
+.newsletter p{color:var(--muted);margin-bottom:1.5rem;}
+.newsletter-form{display:flex;gap:10px;max-width:400px;margin:0 auto;}
+.newsletter-form input{flex:1;}
+@media(max-width:768px){.blog-featured{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Trade<span>X</span></a>
+  <ul class="nav-links">
+    <li><a href="markets.html">Markets</a></li>
+    <li><a href="platforms.html">Platforms</a></li>
+    <li><a href="accounts.html">Accounts</a></li>
+    <li><a href="calculator.html">Calculator</a></li>
+    <li><a href="calendar.html">Calendar</a></li>
+    <li><a href="blog.html" class="active">Blog</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-actions" id="navActions"><a href="login.html" class="btn btn-ghost">Sign in</a><a href="register.html" class="btn btn-primary">Register</a></div>
+</nav>
+<div class="page-wrap">
+<div class="page-hero">
+  <div class="section-label">Insights & analysis</div>
+  <h1>TradeX Blog</h1>
+  <p>Market analysis, trading guides, and insights from our team of expert traders.</p>
+</div>
+<section style="background:var(--black);">
+  <div class="blog-cats">
+    <button class="cat-btn active">All</button>
+    <button class="cat-btn">Market Analysis</button>
+    <button class="cat-btn">Trading Guides</button>
+    <button class="cat-btn">Forex</button>
+    <button class="cat-btn">Crypto</button>
+    <button class="cat-btn">Commodities</button>
+    <button class="cat-btn">Platform Tips</button>
+  </div>
+
+  <!-- Featured -->
+  <div class="blog-featured">
+    <a href="blog-post.html" class="blog-card" style="grid-row:span 1;">
+      <div class="blog-thumb" style="background:linear-gradient(135deg,rgba(255,107,53,.2),rgba(26,28,34,.9));">📈</div>
+      <div class="blog-body">
+        <div class="blog-meta"><span class="blog-cat-tag">Market Analysis</span><span>Jun 17, 2026</span><span>5 min read</span></div>
+        <h3>Gold hits all-time high: What's driving XAUUSD to $2,400?</h3>
+        <p>Central bank buying, geopolitical tensions, and dollar weakness have combined to push gold to record territory. Here's what traders need to know.</p>
+      </div>
+    </a>
+    <a href="blog-post.html" class="blog-card">
+      <div class="blog-thumb" style="background:linear-gradient(135deg,rgba(0,200,150,.15),rgba(26,28,34,.9));">₿</div>
+      <div class="blog-body">
+        <div class="blog-meta"><span class="blog-cat-tag">Crypto</span><span>Jun 16, 2026</span><span>4 min read</span></div>
+        <h3>Bitcoin consolidation: Key support at $65K — what next?</h3>
+        <p>After the recent pullback, Bitcoin is testing a critical support zone. Technical analysis of BTC's next likely move.</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- Grid -->
+  <div class="blog-grid">
+    <a href="blog-post.html" class="blog-card">
+      <div class="blog-thumb" style="background:linear-gradient(135deg,rgba(124,111,255,.15),rgba(26,28,34,.9));height:140px;">💱</div>
+      <div class="blog-body">
+        <div class="blog-meta"><span class="blog-cat-tag">Forex</span><span>Jun 15</span></div>
+        <h3>EUR/USD weekly outlook: Fed vs ECB divergence continues</h3>
+        <p>The dollar remains supported as markets price in a higher-for-longer Fed policy.</p>
+      </div>
+    </a>
+    <a href="blog-post.html" class="blog-card">
+      <div class="blog-thumb" style="background:linear-gradient(135deg,rgba(255,77,106,.15),rgba(26,28,34,.9));height:140px;">🛢️</div>
+      <div class="blog-body">
+        <div class="blog-meta"><span class="blog-cat-tag">Commodities</span><span>Jun 14</span></div>
+        <h3>Oil prices slip on demand fears — is $70 the next target?</h3>
+        <p>OPEC+ cuts are struggling to offset weaker Chinese demand data. Our commodity analyst weighs in.</p>
+      </div>
+    </a>
+    <a href="blog-post.html" class="blog-card">
+      <div class="blog-thumb" style="background:linear-gradient(135deg,rgba(255,188,46,.15),rgba(26,28,34,.9));height:140px;">📚</div>
+      <div class="blog-body">
+        <div class="blog-meta"><span class="blog-cat-tag">Trading Guides</span><span>Jun 12</span></div>
+        <h3>Beginner's guide to trading with leverage: risks & rewards</h3>
+        <p>Everything you need to know before using leverage in your trading account.</p>
+      </div>
+    </a>
+    <a href="blog-post.html" class="blog-card">
+      <div class="blog-thumb" style="background:linear-gradient(135deg,rgba(0,200,150,.12),rgba(26,28,34,.9));height:140px;">⚙️</div>
+      <div class="blog-body">
+        <div class="blog-meta"><span class="blog-cat-tag">Platform Tips</span><span>Jun 10</span></div>
+        <h3>5 MT5 features most traders don't know about</h3>
+        <p>Hidden tools in MetaTrader 5 that can improve your trade management.</p>
+      </div>
+    </a>
+    <a href="blog-post.html" class="blog-card">
+      <div class="blog-thumb" style="background:linear-gradient(135deg,rgba(255,107,53,.12),rgba(26,28,34,.9));height:140px;">📊</div>
+      <div class="blog-body">
+        <div class="blog-meta"><span class="blog-cat-tag">Market Analysis</span><span>Jun 8</span></div>
+        <h3>US30 breaks 39,000: Can the rally continue into Q3?</h3>
+        <p>Wall Street climbs on strong earnings. We look at what could derail the run.</p>
+      </div>
+    </a>
+    <a href="blog-post.html" class="blog-card">
+      <div class="blog-thumb" style="background:linear-gradient(135deg,rgba(124,111,255,.12),rgba(26,28,34,.9));height:140px;">🧠</div>
+      <div class="blog-body">
+        <div class="blog-meta"><span class="blog-cat-tag">Trading Guides</span><span>Jun 5</span></div>
+        <h3>Trading psychology: How to manage emotions in volatile markets</h3>
+        <p>Fear and greed drive most retail losses. Here's how to build mental discipline.</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- Newsletter -->
+  <div class="newsletter">
+    <h3>Stay ahead of the market</h3>
+    <p>Get daily analysis and trading ideas delivered to your inbox — free.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="your@email.com"/>
+      <button class="btn btn-primary">Subscribe</button>
+    </div>
+    <p style="font-size:11px;color:#555;margin-top:1rem;">No spam. Unsubscribe anytime.</p>
+  </div>
+</section>
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="logo" style="font-size:20px;">Trade<span>X</span></a><p>Market insights and trading education from expert traders.</p></div>
+    <div class="footer-col"><h5>Categories</h5><ul><li><a href="blog.html">Market Analysis</a></li><li><a href="markets.html">Forex</a></li><li><a href="markets.html">Crypto</a></li><li><a href="blog.html">Guides</a></li></ul></div>
+    <div class="footer-col"><h5>Trading</h5><ul><li><a href="markets.html">Markets</a></li><li><a href="accounts.html">Accounts</a></li></ul></div>
+    <div class="footer-col"><h5>Company</h5><ul><li><a href="about.html">About</a></li></ul></div>
+    <div class="footer-col"><h5>Legal</h5><ul><li><a href="#">Risk Disclosure</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 TradeX.</p><div class="footer-links"><a href="#">Privacy</a><a href="#">Risk Disclosure</a></div></div>
+  <div class="footer-disclaimer">Risk Warning: Blog content is for educational purposes only and does not constitute investment advice.</div>
+</footer>
+</div>
+<script src="config.js"></script>
+<script>
+if (TradeXAPI.isLoggedIn()) {
+  const na = document.getElementById('navActions');
+  if (na) na.innerHTML = '<a href="dashboard.html" class="btn btn-primary">Dashboard</a>';
+}
+</script>
+</body>
+</html>
